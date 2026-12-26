@@ -1,0 +1,13 @@
+# Рабочие распаковки архивов и локальные артефакты
+_extracted/
+docs/
+prototype/
+
+# Зависимости и сборка приложения
+app/node_modules/
+app/dist/
+
+# Прочее
+*.log
+.DS_Store
+Thumbs.db
