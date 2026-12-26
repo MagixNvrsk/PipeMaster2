@@ -65,6 +65,13 @@ export function Board() {
   const setDragBoth = (d: DragState | null) => { dragRef.current = d; setDrag(d); };
 
   const zoom = cam.zoom;
+  // Точечная сетка привязки масштабируется и сдвигается вместе со схемой (как в прототипе)
+  const gridWorld = doc.settings.grid || 10;
+  const gridPx = gridWorld * zoom;
+  const dotStep = gridPx * (gridPx < 6 ? 4 : gridPx < 11 ? 2 : 1);
+  const boardStyle: React.CSSProperties = doc.settings.hidden.includes('grid')
+    ? { backgroundImage: 'none' }
+    : { backgroundSize: `${dotStep}px ${dotStep}px`, backgroundPosition: `${cam.tx}px ${cam.ty}px` };
   const mediaColor = app.mediaColor;
   const mediaName = app.mediaName;
 
@@ -373,7 +380,7 @@ export function Board() {
   };
 
   return (
-    <div className="board">
+    <div className="board" style={boardStyle}>
       <div className="board-title">
         <span className="pill"><b>{app.project.name}</b> · {doc.elements.length} эл. · {doc.links.length} труб</span>
         {live && <span className="pill"><b>{fmt(view.load, 1)}</b>/ {fmt(view.capacity, 0)} кВт · {view.flow > 0 ? fmt(view.flow, 0) + ' л/ч' : 'нет циркуляции'}</span>}

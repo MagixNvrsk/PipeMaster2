@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeBoilerScheme } from '../src/blueprint.js';
+import { buildPrototypeArt } from './pm2-artwork.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const basePath = path.join(here, 'base-library.json');
@@ -199,8 +200,11 @@ if (fs.existsSync(pm1Path)) {
   for (const raw of pm1.items || []) {
     if (existing.has(raw.id)) continue;
     const w = Math.max(1, Number(raw.w) || 40), h = Math.max(1, Number(raw.h) || 40);
-    const shapes = [];
+    let shapes = [];
     for (const s of raw.shapes || []) shapes.push(...convShape(s));
+    // Прототипная (объёмная) графика PM2 вместо плоских иконок PM1
+    const art = buildPrototypeArt(raw, { id: raw.id, w, h });
+    if (art && art.length) shapes = art;
     if (!shapes.length && raw.cls === 'модель') shapes.push({ type: 'rect', x: 1, y: 1, w: w - 2, h: h - 2, rx: 3, fill: 'url(#pm-steel)', stroke: '#707d85', sw: 1 });
     const ports = (raw.ports || []).map((p) => {
       const q = { id: String(p.id), k: p.k || 'any', x: Math.min(w, Math.max(0, Number(p.x) || 0)), y: Math.min(h, Math.max(0, Number(p.y) || 0)) };

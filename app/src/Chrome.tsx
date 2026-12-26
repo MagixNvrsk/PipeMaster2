@@ -194,7 +194,7 @@ export function Chrome() {
         <span className="sb">Масштаб: {Math.round(app.cam.zoom * 100)}%</span>
         <span className="sb">Выбрано: {sel.length || (linkSel ? 1 : 0)}</span>
         <span className="sb">История: {app.histLen}/250</span>
-        {cfg.layers.filter((l) => ['parts', 'pipes', 'ports', 'labels', 'notes'].includes(l.id)).map((l) => {
+        {cfg.layers.filter((l) => ['parts', 'pipes', 'ports', 'labels', 'notes', 'grid'].includes(l.id)).map((l) => {
           const visible = !doc.settings.hidden.includes(l.id);
           return (
             <button key={l.id} className={'sb' + (visible ? ' sb-active' : '')} onClick={() => app.toggleLayer(l.id)} title={`Слой «${LAYER_NAMES[l.id] || l.name || l.id}»: ${visible ? 'видим' : 'скрыт'}`}>

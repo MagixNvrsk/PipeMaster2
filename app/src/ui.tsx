@@ -34,6 +34,27 @@ export function Defs() {
         <linearGradient id="pm-bronze" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#e2c08b" /><stop offset="1" stopColor="#7d5a2f" />
         </linearGradient>
+        <linearGradient id="pm-fire" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe07a" /><stop offset="0.45" stopColor="#ff9a3c" /><stop offset="1" stopColor="#e2452f" />
+        </linearGradient>
+        <linearGradient id="pm-flame-light" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff2bc" /><stop offset="0.55" stopColor="#ffc45a" /><stop offset="1" stopColor="#ff8a3d" />
+        </linearGradient>
+        <linearGradient id="pm-hot-rad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd2c9" /><stop offset="0.5" stopColor="#f07a6e" /><stop offset="1" stopColor="#c8453c" />
+        </linearGradient>
+        <linearGradient id="pm-blue-tank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e6f2fb" /><stop offset="0.5" stopColor="#a9c7dc" /><stop offset="1" stopColor="#6e93b0" />
+        </linearGradient>
+        <linearGradient id="pm-coil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7d8a8" /><stop offset="0.55" stopColor="#c38248" /><stop offset="1" stopColor="#8a5228" />
+        </linearGradient>
+        <linearGradient id="pm-porcelain" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#eef2f5" /><stop offset="1" stopColor="#d6dde3" />
+        </linearGradient>
+        <linearGradient id="pm-pump" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7b8b95" /><stop offset="0.5" stopColor="#3f4d56" /><stop offset="1" stopColor="#222c33" />
+        </linearGradient>
       </defs>
     </svg>
   );
