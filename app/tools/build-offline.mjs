@@ -68,7 +68,7 @@ const shim = `<script>
 })();
 </script>`;
 if (!html.includes('</head>')) throw new Error('В dist/index.html нет </head>');
-html = html.replace('</head>', `${shim}\n</head>`);
+html = html.replace('</head>', () => `${shim}\n</head>`);
 fs.writeFileSync(path.join(siteDir, 'index.html'), html, 'utf8');
 
 // 3. Монолит: инлайним CSS (шрифты — base64), JS (module), favicon
@@ -87,12 +87,12 @@ css = css.replace(/url\(\.\/([^)'"]+\.woff2)\)/g, (m, f) => {
   return `url(data:font/woff2;base64,${fs.readFileSync(fp).toString('base64')})`;
 });
 let mono = html;
-mono = mono.replace(cssMatch[0], `<style>${css}</style>`);
-mono = mono.replace(scriptMatch[0], `<script type="module">${js}</script>`);
+mono = mono.replace(cssMatch[0], () => `<style>${css}</style>`);
+mono = mono.replace(scriptMatch[0], () => `<script type="module">${js}</script>`);
 const favPath = path.join(siteDir, 'favicon.svg');
 if (fs.existsSync(favPath)) {
   const fav = fs.readFileSync(favPath, 'utf8');
-  mono = mono.replace(/href="\.\/favicon\.svg"/g, `href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fav)}"`);
+  mono = mono.replace(/href="\.\/favicon\.svg"/g, () => `href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fav)}"`);
 }
 fs.writeFileSync(path.join(monoDir, 'pipemaster2-monolith.html'), mono, 'utf8');
 

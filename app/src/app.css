@@ -163,9 +163,9 @@ body { font-family: InterVariable, Inter, system-ui, sans-serif; }
   .brand small { display: none; }
   .brand strong { font-size: 15px; }
   .topbar .hide-m { display: none !important; }
-  .panel { position: absolute; top: 0; bottom: 0; left: 0; z-index: 15; width: min(280px, 86vw); transform: translateX(-102%); transition: transform 0.18s; box-shadow: 8px 0 30px #0007; }
+  .panel { position: absolute; top: 0; bottom: 0; left: 0; z-index: 15; width: min(280px, 86vw); transform: translateX(-102%); visibility: hidden; transition: transform 0.18s; box-shadow: 8px 0 30px #0007; }
   .panel.right { left: auto; right: 0; transform: translateX(102%); }
-  .panel.open { transform: none; }
+  .panel.open { transform: none; visibility: visible; }
   .mobile-backdrop { position: absolute; inset: 0; background: #0008; z-index: 14; }
   .only-m { display: inline-flex !important; }
   .board-title { max-width: calc(100% - 36px); }
