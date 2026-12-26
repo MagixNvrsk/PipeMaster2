@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight, Pencil, Plus, Search, Copy, Trash2, Unlink, House, Waves } from 'lucide-react';
+import { ChevronDown, ChevronRight, Pencil, Plus, Search, Copy, Trash2, Unlink, House, Waves, Star } from 'lucide-react';
 import { useApp } from './state';
 import { Preview } from './ui';
 import { DISCLAIMER, fmt, fmtInt, getDef } from './model';
+import { isOn } from './sim';
 import { elementRect, groupMembers } from './routing';
 import type { Item, Link, Part } from './types';
 
@@ -10,14 +11,17 @@ export function CatalogPanel() {
   const app = useApp();
   const { catalog, cfg, dict } = app;
   const [q, setQ] = useState('');
+  const [onlyFav, setOnlyFav] = useState(false);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [cardMenu, setCardMenu] = useState<{ x: number; y: number; item: Item } | null>(null);
+  const favs = app.favorites;
   const visible = catalog.filter((i) => !i.hidden);
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return visible;
-    return visible.filter((i) => (i.name + ' ' + i.id + ' ' + i.note + ' ' + (i.params?.title || '')).toLowerCase().includes(s));
-  }, [q, visible]);
+    let list = onlyFav ? visible.filter((i) => favs.includes(i.id)) : visible;
+    if (s) list = list.filter((i) => (i.name + ' ' + i.id + ' ' + i.note + ' ' + (i.params?.title || '')).toLowerCase().includes(s));
+    return list;
+  }, [q, visible, onlyFav, favs]);
   const groups = cfg.categories.map((c) => ({ cat: c, items: filtered.filter((i) => i.category === c.id) })).filter((g) => g.items.length);
   const toggle = (id: string) => setCollapsed((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
@@ -33,6 +37,9 @@ export function CatalogPanel() {
           <Search size={14} />
           <input placeholder="Поиск по каталогу…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по каталогу" />
         </label>
+        <button className={'btn sm' + (onlyFav ? ' primary' : ' outline')} style={{ marginTop: 6, width: '100%' }} onClick={() => setOnlyFav(!onlyFav)} title="Показать только избранные позиции">
+          ★ Избранное ({favs.length})
+        </button>
       </div>
       <div className="cat-list">
         {groups.map(({ cat, items }) => {
@@ -59,6 +66,15 @@ export function CatalogPanel() {
                     <strong>{item.name}</strong>
                     <small>{item.cls} · {item.ports.length} порт. · Ду {item.params?.dn ?? '—'}</small>
                   </span>
+                  <button
+                    className="icon-btn"
+                    title={favs.includes(item.id) ? 'Убрать из избранного' : 'В избранное'}
+                    aria-label="В избранное"
+                    onClick={(e) => { e.stopPropagation(); app.toggleFavorite(item.id); }}
+                    style={{ color: favs.includes(item.id) ? 'var(--yellow, #e7c04a)' : undefined }}
+                  >
+                    <Star size={14} fill={favs.includes(item.id) ? 'currentColor' : 'none'} />
+                  </button>
                   <button
                     className="icon-btn"
                     title="Редактировать позицию"
@@ -163,7 +179,15 @@ function ElementInspector() {
               <div className="metric">Разбор <strong>{view.draw ? 'идёт' : 'нет'}</strong></div>
             </>
           )}
-          {roles.includes('valve') && <div className="metric">Положение <strong>{el.closed ? 'закрыт' : 'открыт'}</strong></div>}
+          {roles.includes('valve') && (
+            <>
+              <div className="metric">Положение <strong>{isOn(sim, el) ? 'открыт' : 'закрыт'}</strong></div>
+              <button className="btn sm" style={{ marginTop: 4 }} onClick={() => app.toggleEq(el)}>{isOn(sim, el) ? 'Закрыть кран' : 'Открыть кран'}</button>
+            </>
+          )}
+          {(roles.includes('boiler') || roles.includes('pump')) && (
+            <button className="btn sm" style={{ marginTop: 4 }} onClick={() => app.toggleEq(el)}>Переключить оборудование</button>
+          )}
           <div className="muted small" style={{ marginTop: 6 }}>{DISCLAIMER}</div>
         </>
       )}
@@ -203,9 +227,10 @@ function ElementInspector() {
             </div>
           )}
           {roles.includes('valve') && (
-            <label className="field" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <input type="checkbox" checked={el.closed} onChange={(e) => patch({ closed: e.target.checked })} style={{ width: 'auto', minHeight: 0 }} /> Закрыт по умолчанию
-            </label>
+            <div style={{ marginBottom: 9 }}>
+              <button className={'btn sm' + (el.closed ? ' primary' : '')} style={{ width: '100%' }} onClick={() => patch({ closed: !el.closed })}>{el.closed ? 'Открыть кран' : 'Закрыть кран'}</button>
+              <div className="muted small" style={{ marginTop: 3 }}>Сейчас: {el.closed ? 'закрыт' : 'открыт'}. В живом режиме кран переключается кнопкой в инспекторе или кликом по крану на схеме.</div>
+            </div>
           )}
         </>
       )}
@@ -271,7 +296,8 @@ function LinkInspector() {
             </label>
           </div>
           <label className="field"><span>Зона</span><input type="number" value={link.zone ?? 0} onChange={(e) => patch({ zone: Number(e.target.value) || 0 })} /></label>
-          <div className="metric">Длина по трассе <strong>{fmt(len, 1)} м</strong></div>
+          <label className="field"><span>Длина для гидравлики, м (0 — по трассе)</span><input type="number" min={0} step={0.5} value={link.lengthM ?? 0} onChange={(e) => patch({ lengthM: Number(e.target.value) || 0 })} /></label>
+          <div className="metric">Длина (расчётная) <strong>{fmt(link.lengthM && link.lengthM > 0 ? link.lengthM : len, 1)} м</strong>{link.lengthM && link.lengthM > 0 ? <small> трасса {fmt(len, 1)} м</small> : null}</div>
           <div className="metric">Среда <strong>{app.mediaName(route?.k || link.k || 'any')}</strong></div>
           {route?.failed && <div className="trip-box" style={{ marginTop: 8 }}>Не удалось обойти корпус — проверьте маршрут</div>}
           <button className="btn sm danger" style={{ marginTop: 10 }} onClick={app.deleteSelection}><Trash2 size={13} /> Удалить трубу</button>

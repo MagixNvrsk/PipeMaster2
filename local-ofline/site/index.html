@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#49be55" />
     <meta name="description" content="PipeMaster 2 — живой конструктор котельной: редактор схемы, каталог оборудования, валидатор, гидравлика и учебный живой режим." />
     <title>PipeMaster 2 — Живой конструктор котельной</title>
-    <script type="module" crossorigin src="./assets/index-D_RWcZz7.js"></script>
+    <script type="module" crossorigin src="./assets/index-BRMsqGNp.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D_ajbONF.css">
   <script>
 (function(){
@@ -68,6 +68,10 @@
   {
    "id": "other",
    "name": "Прочее"
+  },
+  {
+   "id": "chimneys_safety",
+   "name": "Дымоходы и безопасность котельной"
   }
  ],
  "flows": [
@@ -156,6 +160,11 @@
    "id": "flue",
    "name": "Дымоход",
    "color": "#9aa7b2"
+  },
+  {
+   "id": "air",
+   "name": "Воздух",
+   "color": "#9cc4e4"
   }
  ],
  "model": {
@@ -20944,6 +20953,7578 @@
    },
    "note": "Гидрострелка, совмещённая с коллектором: 2 выхода вверх, 2 вниз, 1 вбок",
    "hidden": false
+  },
+  {
+   "id": "boiler_combined_multifuel",
+   "name": "Комбинированный многотопливный котёл",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 110,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 110,
+     "h": 150,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 32,
+     "y": 6,
+     "w": 46,
+     "h": 10,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 32,
+     "w": 54,
+     "h": 64,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 50,
+     "w": 28,
+     "h": 28,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 76,
+     "y": 40,
+     "w": 0,
+     "h": 50,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 55,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "КОТЁЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 12,
+     "y": 150
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 34,
+     "y": 150
+    },
+    {
+     "id": "f1",
+     "k": "fuel",
+     "x": 78,
+     "y": 150,
+     "opt": true
+    },
+    {
+     "id": "f2",
+     "k": "fuel",
+     "x": 100,
+     "y": 150,
+     "opt": true
+    },
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 55,
+     "y": 0,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "fuel": "газ/дизель/дрова/пеллеты",
+    "power_kw": "15–60",
+    "efficiency_pct": "80–92",
+    "max_temp_c": 95,
+    "max_pressure_bar": 2,
+    "dhw_tank_control": "external",
+    "builtInPump": false
+   },
+   "note": "Гибкость по топливу ценой сложности обслуживания.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_liquid_fuel",
+    "boiler_solid_fuel_classic"
+   ]
+  },
+  {
+   "id": "boiler_electric_electrode",
+   "name": "Электродный электрический котёл",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 70,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 70,
+     "h": 110,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 8,
+     "w": 54,
+     "h": 26,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 16,
+     "y": 46,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 28,
+     "y": 46,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 46,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 35,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "ЭЛ.КОТЁЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M48 8 L40 22 L47 22 L41 34 L56 17 L49 17 Z",
+     "fill": "#f9a825",
+     "stroke": "#707d85",
+     "sw": 1.2,
+     "opacity": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 20,
+     "y": 110
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 50,
+     "y": 110
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "power_kw": "6–30",
+    "efficiency_pct": "95–98",
+    "max_temp_c": 85,
+    "max_pressure_bar": 2,
+    "coolant": "специальный состав",
+    "dhw_tank_control": "external",
+    "builtInPump": true
+   },
+   "note": "Требует подготовленного теплоносителя и мощного ввода.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_electric_ten"
+   ]
+  },
+  {
+   "id": "boiler_pellet",
+   "name": "Пеллетный котёл",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 110,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 110,
+     "h": 150,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 32,
+     "y": 6,
+     "w": 46,
+     "h": 10,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 32,
+     "w": 54,
+     "h": 64,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 50,
+     "w": 28,
+     "h": 28,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 76,
+     "y": 40,
+     "w": 0,
+     "h": 50,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 55,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "КОТЁЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 12,
+     "y": 150
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 34,
+     "y": 150
+    },
+    {
+     "id": "f1",
+     "k": "fuel",
+     "x": 78,
+     "y": 150,
+     "opt": true
+    },
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 55,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "ts",
+     "k": "supply",
+     "x": 110,
+     "y": 112,
+     "opt": true
+    },
+    {
+     "id": "tr",
+     "k": "return",
+     "x": 110,
+     "y": 136,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "fuel": "пеллеты",
+    "power_kw": "10–40",
+    "efficiency_pct": "85–93",
+    "max_temp_c": 95,
+    "max_pressure_bar": 2,
+    "dhw_tank_control": "builtin",
+    "builtInPump": false
+   },
+   "note": "Нужны бункер, шнек и электроснабжение.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_solid_fuel_pyrolysis",
+    "boiler_solid_fuel_long_burning"
+   ]
+  },
+  {
+   "id": "boiler_solid_fuel_long_burning",
+   "name": "Твёрдотопливный котёл длительного горения",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 120,
+   "h": 160,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 120,
+     "h": 160,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 36,
+     "y": 4,
+     "w": 46,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 40,
+     "w": 60,
+     "h": 74,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M24 96 Q34 74 42 96 Q50 74 60 96",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 82,
+     "y": 46,
+     "w": 0,
+     "h": 58,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 72,
+     "y": 65,
+     "w": 20,
+     "h": 20,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 144,
+     "w": 0,
+     "h": 9,
+     "text": "ТТ-КОТЁЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 12,
+     "y": 160
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 34,
+     "y": 160
+    },
+    {
+     "id": "f1",
+     "k": "fuel",
+     "x": 78,
+     "y": 160,
+     "opt": true
+    },
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 59,
+     "y": 0,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "fuel": "дрова, брикеты, уголь",
+    "power_kw": "10–40",
+    "efficiency_pct": "75–88",
+    "max_temp_c": 95,
+    "max_pressure_bar": 2,
+    "dhw_tank_control": "external",
+    "builtInPump": false
+   },
+   "note": "Склонен к работе с высокой температурой обратки.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_solid_fuel_classic",
+    "boiler_pellet"
+   ]
+  },
+  {
+   "id": "boiler_solid_fuel_pyrolysis",
+   "name": "Твёрдотопливный пиролизный котёл",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 120,
+   "h": 160,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 120,
+     "h": 160,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 36,
+     "y": 4,
+     "w": 46,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 40,
+     "w": 60,
+     "h": 74,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M24 96 Q34 74 42 96 Q50 74 60 96",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 82,
+     "y": 46,
+     "w": 0,
+     "h": 58,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 72,
+     "y": 65,
+     "w": 20,
+     "h": 20,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 144,
+     "w": 0,
+     "h": 9,
+     "text": "ТТ-КОТЁЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 12,
+     "y": 160
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 34,
+     "y": 160
+    },
+    {
+     "id": "f1",
+     "k": "fuel",
+     "x": 78,
+     "y": 160,
+     "opt": true
+    },
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 59,
+     "y": 0,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "fuel": "дрова влажностью 12–20%",
+    "power_kw": "10–40",
+    "efficiency_pct": "80–90",
+    "max_temp_c": 95,
+    "max_pressure_bar": 2,
+    "dhw_tank_control": "external",
+    "builtInPump": false
+   },
+   "note": "Нужен стабильный режим и антиконденсатная защита.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_solid_fuel_long_burning",
+    "boiler_pellet"
+   ]
+  },
+  {
+   "id": "district_heat_substation",
+   "name": "Индивидуальный тепловой пункт",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 150,
+   "h": 120,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 120,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 16,
+     "w": 52,
+     "h": 46,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 54 L28 26 L38 54 L48 26 L58 54",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 90,
+     "y": 22,
+     "w": 36,
+     "h": 36,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 96,
+     "y": 28,
+     "w": 24,
+     "h": 24,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 96,
+     "y": 72,
+     "w": 38,
+     "h": 18,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 104,
+     "w": 0,
+     "h": 9,
+     "text": "ТЕПЛОПУНКТ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s1",
+     "k": "supply",
+     "x": 0,
+     "y": 32
+    },
+    {
+     "id": "r1",
+     "k": "return",
+     "x": 0,
+     "y": 88
+    },
+    {
+     "id": "s2",
+     "k": "supply",
+     "x": 150,
+     "y": 32
+    },
+    {
+     "id": "r2",
+     "k": "return",
+     "x": 150,
+     "y": 88
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "power_kw": "10–100",
+    "connection": "тепловая сеть",
+    "max_pressure_bar": 16,
+    "control": "погодозависимый"
+   },
+   "note": "Готовый узел с теплообменниками, насосами и автоматикой.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "heat_pump_ground_water",
+   "name": "Геотермальный тепловой насос",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 130,
+   "h": 140,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 130,
+     "h": 140,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 14,
+     "y": 14,
+     "w": 62,
+     "h": 84,
+     "rx": 4,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 22,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 31,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 49,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 58,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 67,
+     "y": 24,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 91,
+     "y": 26,
+     "w": 28,
+     "h": 28,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 88,
+     "y": 74,
+     "w": 34,
+     "h": 28,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 65,
+     "y": 124,
+     "w": 0,
+     "h": 9,
+     "text": "ТН внутр.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 130,
+     "y": 36
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 130,
+     "y": 68
+    },
+    {
+     "id": "b1",
+     "k": "any",
+     "x": 40,
+     "y": 140,
+     "opt": true
+    },
+    {
+     "id": "b2",
+     "k": "any",
+     "x": 84,
+     "y": 140,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "power_kw": "6–30",
+    "cop": "3,5–5,0",
+    "max_temp_c": 55,
+    "dhw_tank_control": "builtin",
+    "builtInPump": false
+   },
+   "note": "Нужны зонды/коллектор и разрешение на земляные работы.",
+   "hidden": false,
+   "alternatives": [
+    "heat_pump_air_water"
+   ]
+  },
+  {
+   "id": "solar_thermal_collector",
+   "name": "Солнечный коллектор (контур)",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 160,
+   "h": 90,
+   "shapes": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M0 78 L18 12 H160 L142 78 Z",
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 20,
+     "y": 22,
+     "w": 14,
+     "h": 46,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 48,
+     "y": 22,
+     "w": 14,
+     "h": 46,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 76,
+     "y": 22,
+     "w": 14,
+     "h": 46,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 104,
+     "y": 22,
+     "w": 14,
+     "h": 46,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 132,
+     "y": 22,
+     "w": 14,
+     "h": 46,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 152,
+     "y": 34,
+     "w": 8,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 148,
+     "y": 68,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 74,
+     "w": 0,
+     "h": 9,
+     "text": "ГЕЛИО",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "gs",
+     "k": "glycol",
+     "x": 152,
+     "y": 34
+    },
+    {
+     "id": "gr",
+     "k": "glycol",
+     "x": 148,
+     "y": 68
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "type": "плоский/вакуумный",
+    "area_m2": "2–10",
+    "power_kw": "1,5–7",
+    "max_temp_c": 120,
+    "coolant": "антифриз/вода"
+   },
+   "note": "Дополнительный источник; нужен бак и защита от перегрева.",
+   "hidden": false,
+   "alternatives": [
+    "heat_pump_air_water"
+   ]
+  },
+  {
+   "id": "stove_fireplace_heat_exchanger",
+   "name": "Печь/камин с теплообменником",
+   "category": "heat_sources",
+   "cls": "модель",
+   "w": 110,
+   "h": 130,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 20,
+     "w": 110,
+     "h": 110,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 12,
+     "y": 36,
+     "w": 54,
+     "h": 62,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M28 88 Q38 60 44 88 Q52 60 60 88",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 78,
+     "y": 0,
+     "w": 22,
+     "h": 22,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "text",
+     "x": 55,
+     "y": 114,
+     "w": 0,
+     "h": 9,
+     "text": "ПЕЧЬ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 52
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 100
+    }
+   ],
+   "roles": [
+    "heat_source"
+   ],
+   "params": {
+    "power_kw": "5–20",
+    "fuel": "дрова",
+    "max_temp_c": 95,
+    "max_pressure_bar": 2
+   },
+   "note": "Требует открытой системы или группы безопасности и насоса.",
+   "hidden": false,
+   "alternatives": [
+    "boiler_solid_fuel_classic"
+   ]
+  },
+  {
+   "id": "dhw_plate_heat_exchanger",
+   "name": "Пластинчатый теплообменник ГВС",
+   "category": "storage_dhw",
+   "cls": "символ",
+   "w": 60,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 8,
+     "w": 44,
+     "h": 44,
+     "rx": 3,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 16,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 32,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 48,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 22
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 38
+    }
+   ],
+   "roles": [
+    "dhw_source"
+   ],
+   "params": {
+    "power_kw": "20–120",
+    "max_pressure_bar": 16,
+    "connection": "резьба/фланец"
+   },
+   "note": "Проточный нагрев без бака; нужен контур управления.",
+   "hidden": false,
+   "alternatives": [
+    "dhw_indirect_tank"
+   ]
+  },
+  {
+   "id": "dhw_storage_tank",
+   "name": "Бак-аккумулятор ГВС",
+   "category": "storage_dhw",
+   "cls": "модель",
+   "w": 100,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 5,
+     "y": 5,
+     "w": 90,
+     "h": 140,
+     "rx": 24,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "ellipse",
+     "x": 12,
+     "y": 13,
+     "w": 76,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 40 Q32 54 18 68",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 50,
+     "y": 40,
+     "w": 0,
+     "h": 78,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "БАК",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "cw",
+     "k": "cold",
+     "x": 100,
+     "y": 40
+    },
+    {
+     "id": "hw",
+     "k": "hot",
+     "x": 100,
+     "y": 110
+    }
+   ],
+   "roles": [
+    "dhw_source",
+    "storage"
+   ],
+   "params": {
+    "volume_l": "100–1000",
+    "max_pressure_bar": 3,
+    "max_temp_c": 70,
+    "insulation": "50–100 мм"
+   },
+   "note": "Может быть частью буферной ёмкости с послойным нагревом.",
+   "hidden": false,
+   "alternatives": [
+    "dhw_indirect_tank"
+   ]
+  },
+  {
+   "id": "dhw_tank_immersion_heater",
+   "name": "ТЭН бойлера погружной",
+   "category": "storage_dhw",
+   "cls": "модель",
+   "w": 100,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 5,
+     "y": 5,
+     "w": 90,
+     "h": 140,
+     "rx": 24,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "ellipse",
+     "x": 12,
+     "y": 13,
+     "w": 76,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 40 Q32 54 18 68",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 50,
+     "y": 40,
+     "w": 0,
+     "h": 78,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "БАК",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M78 8 L70 22 L77 22 L71 34 L86 17 L79 17 Z",
+     "fill": "#f9a825",
+     "stroke": "#707d85",
+     "sw": 1.2,
+     "opacity": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "cw",
+     "k": "cold",
+     "x": 100,
+     "y": 40
+    },
+    {
+     "id": "hw",
+     "k": "hot",
+     "x": 100,
+     "y": 110
+    }
+   ],
+   "roles": [
+    "dhw_source"
+   ],
+   "params": {
+    "power_kw": "1,5–6",
+    "voltage": "230/380 В",
+    "thread": "1,5–2",
+    "control": "термостат"
+   },
+   "note": "Резервный нагрев ГВС при отключении котла.",
+   "hidden": false,
+   "alternatives": [
+    "dhw_electric_heater"
+   ]
+  },
+  {
+   "id": "circulation_bypass_jumper",
+   "name": "Перемычка-байпас циркуляции",
+   "category": "circulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 15,
+     "w": 60,
+     "h": 10,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 18,
+     "y": 10,
+     "w": 24,
+     "h": 20,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 15,
+     "w": 12,
+     "h": 10,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 15,
+     "w": 12,
+     "h": 10,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "distribution"
+   ],
+   "params": {
+    "dn": 20,
+    "material": "сталь/латунь",
+    "purpose": "защита насоса и антиконденсатный контур"
+   },
+   "note": "Не заменяет автоматический байпасный клапан.",
+   "hidden": false,
+   "alternatives": [
+    "valve_bypass_auto"
+   ]
+  },
+  {
+   "id": "convector_heating",
+   "name": "Конвектор отопления",
+   "category": "consumers",
+   "cls": "модель",
+   "w": 140,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 140,
+     "h": 60,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 10,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 20,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 50,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 60,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 70,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 80,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 90,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 100,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 110,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 120,
+     "y": 8,
+     "w": 0,
+     "h": 44,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 70,
+     "y": 44,
+     "w": 0,
+     "h": 9,
+     "text": "КОНВЕКТОР",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 40
+    },
+    {
+     "id": "av",
+     "k": "air",
+     "x": 140,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "dr",
+     "k": "drain",
+     "x": 140,
+     "y": 60,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heating_device"
+   ],
+   "params": {
+    "connection": "боковое/нижнее",
+    "max_temp_c": 90,
+    "max_pressure_bar": 10,
+    "type": "настенный/встраиваемый"
+   },
+   "note": "Быстрый прогрев, компактность.",
+   "hidden": false,
+   "alternatives": [
+    "radiator_panel_steel"
+   ]
+  },
+  {
+   "id": "heated_towel_rail",
+   "name": "Полотенцесушитель водяной",
+   "category": "consumers",
+   "cls": "модель",
+   "w": 80,
+   "h": 120,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": 72,
+     "h": 112,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M16 20 H64 V44 H16 V68 H64 V92 H16",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 40,
+     "y": 104,
+     "w": 0,
+     "h": 9,
+     "text": "ПС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "hot",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "r",
+     "k": "hot",
+     "x": 0,
+     "y": 100
+    }
+   ],
+   "roles": [
+    "heating_device"
+   ],
+   "params": {
+    "connection": "боковое/нижнее",
+    "max_temp_c": 90,
+    "max_pressure_bar": 10,
+    "material": "нержавеющая сталь"
+   },
+   "note": "Обычно подключается к контуру ГВС или к отоплению.",
+   "hidden": false,
+   "alternatives": [
+    "radiator_panel_steel"
+   ]
+  },
+  {
+   "id": "hydraulic_separator",
+   "name": "Гидравлический разделитель",
+   "category": "distribution",
+   "cls": "модель",
+   "w": 100,
+   "h": 170,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 20,
+     "y": 5,
+     "w": 60,
+     "h": 160,
+     "rx": 28,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 58,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 112,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M38 70 L50 80 L62 70",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 154,
+     "w": 0,
+     "h": 9,
+     "text": "ГИДРОСТРЕЛКА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "ks",
+     "k": "supply",
+     "x": 0,
+     "y": 34
+    },
+    {
+     "id": "cs",
+     "k": "supply",
+     "x": 100,
+     "y": 34
+    },
+    {
+     "id": "cr",
+     "k": "return",
+     "x": 100,
+     "y": 136
+    },
+    {
+     "id": "kr",
+     "k": "return",
+     "x": 0,
+     "y": 136
+    }
+   ],
+   "roles": [
+    "distribution"
+   ],
+   "params": {
+    "dn": 25,
+    "flow_m3h": "1–6",
+    "max_pressure_bar": 6,
+    "material": "сталь"
+   },
+   "note": "Гидравлический разделитель / low loss header; DN 25–100, число выходов — аннотация.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "manifold_flow_meter",
+   "name": "Коллектор с расходомерами",
+   "category": "distribution",
+   "cls": "модель",
+   "w": 200,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 26,
+     "w": 184,
+     "h": 8,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 76,
+     "w": 184,
+     "h": 8,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 30,
+     "w": 8,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 80,
+     "w": 8,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 70,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 120,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 170,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 70,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 120,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 170,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 100,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "ГРЕБЁНКА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "in_s",
+     "k": "supply",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "in_r",
+     "k": "return",
+     "x": 0,
+     "y": 80
+    },
+    {
+     "id": "o1_s",
+     "k": "supply",
+     "x": 70,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o1_r",
+     "k": "return",
+     "x": 70,
+     "y": 110,
+     "opt": true
+    },
+    {
+     "id": "o2_s",
+     "k": "supply",
+     "x": 120,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o2_r",
+     "k": "return",
+     "x": 120,
+     "y": 110,
+     "opt": true
+    },
+    {
+     "id": "o3_s",
+     "k": "supply",
+     "x": 170,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o3_r",
+     "k": "return",
+     "x": 170,
+     "y": 110,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "distribution"
+   ],
+   "params": {
+    "dn": 15,
+    "flow_meters": true,
+    "max_temp_c": 60
+   },
+   "note": "Балансировка контуров тёплого пола.",
+   "hidden": false,
+   "alternatives": [
+    "manifold_heating"
+   ]
+  },
+  {
+   "id": "manifold_underfloor",
+   "name": "Коллектор тёплого пола",
+   "category": "distribution",
+   "cls": "модель",
+   "w": 200,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 26,
+     "w": 184,
+     "h": 8,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 76,
+     "w": 184,
+     "h": 8,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 30,
+     "w": 8,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 80,
+     "w": 8,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 70,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 120,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 170,
+     "y": 0,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 70,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 120,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 170,
+     "y": 84,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 100,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "ГРЕБЁНКА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "in_s",
+     "k": "supply",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "in_r",
+     "k": "return",
+     "x": 0,
+     "y": 80
+    },
+    {
+     "id": "o1_s",
+     "k": "supply",
+     "x": 70,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o1_r",
+     "k": "return",
+     "x": 70,
+     "y": 110,
+     "opt": true
+    },
+    {
+     "id": "o2_s",
+     "k": "supply",
+     "x": 120,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o2_r",
+     "k": "return",
+     "x": 120,
+     "y": 110,
+     "opt": true
+    },
+    {
+     "id": "o3_s",
+     "k": "supply",
+     "x": 170,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "o3_r",
+     "k": "return",
+     "x": 170,
+     "y": 110,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "distribution"
+   ],
+   "params": {
+    "dn": 15,
+    "flow_meters": true,
+    "max_temp_c": 60
+   },
+   "note": "С расходомерами и приводами.",
+   "hidden": false,
+   "alternatives": [
+    "manifold_heating"
+   ]
+  },
+  {
+   "id": "mixing_unit_underfloor",
+   "name": "Узел смешения тёплого пола",
+   "category": "distribution",
+   "cls": "модель",
+   "w": 150,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 110,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 26,
+     "y": 40,
+     "w": 36,
+     "h": 36,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M35 48 L35 68 L55 58 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 92,
+     "y": 26,
+     "w": 28,
+     "h": 28,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 106,
+     "y": 26,
+     "w": 0,
+     "h": 28,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 92,
+     "y": 40,
+     "w": 28,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 34,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 82,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "СМЕШЕНИЕ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 34
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 82
+    },
+    {
+     "id": "s2",
+     "k": "supply",
+     "x": 150,
+     "y": 34
+    },
+    {
+     "id": "r2",
+     "k": "return",
+     "x": 150,
+     "y": 82
+    }
+   ],
+   "roles": [
+    "distribution",
+    "regulation"
+   ],
+   "params": {
+    "dn": 20,
+    "max_temp_c": 60,
+    "control": "термостатический/погодозависимый"
+   },
+   "note": "Насосно-смесительный узел тёплого пола: ограничивает температуру подачи в петли.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "pump_ups_25_40",
+   "name": "Grundfos UPS 25-40",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 84,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 20,
+     "y": 8,
+     "w": 44,
+     "h": 44,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M32 18 L32 42 L56 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 38,
+     "y": 26,
+     "w": 8,
+     "h": 8,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "text",
+     "x": 42,
+     "y": 44,
+     "w": 0,
+     "h": 9,
+     "text": "НАСОС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 84,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "circulation"
+   ],
+   "params": {
+    "max_head_m": 4,
+    "max_flow_m3h": 2.5,
+    "power_w": 45,
+    "connection": "резьба G 1½",
+    "mounting": "inline"
+   },
+   "note": "Паспортная кривая 3-й скорости. Аппроксимация H(Q)=Hmax·(1−(Q/Qmax)²); на скоростях I/II напор и расход ниже — сверить с паспортом.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "pump_ups_25_50",
+   "name": "Grundfos UPS 25-50",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 84,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 20,
+     "y": 8,
+     "w": 44,
+     "h": 44,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M32 18 L32 42 L56 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 38,
+     "y": 26,
+     "w": 8,
+     "h": 8,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "text",
+     "x": 42,
+     "y": 44,
+     "w": 0,
+     "h": 9,
+     "text": "НАСОС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 84,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "circulation"
+   ],
+   "params": {
+    "max_head_m": 5,
+    "max_flow_m3h": 3,
+    "power_w": 55,
+    "connection": "резьба G 1½",
+    "mounting": "inline"
+   },
+   "note": "Паспортная кривая 3-й скорости. Аппроксимация H(Q)=Hmax·(1−(Q/Qmax)²); на скоростях I/II напор и расход ниже — сверить с паспортом.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "pump_ups_25_60",
+   "name": "Grundfos UPS 25-60",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 84,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 20,
+     "y": 8,
+     "w": 44,
+     "h": 44,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M32 18 L32 42 L56 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 38,
+     "y": 26,
+     "w": 8,
+     "h": 8,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "text",
+     "x": 42,
+     "y": 44,
+     "w": 0,
+     "h": 9,
+     "text": "НАСОС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 84,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "circulation"
+   ],
+   "params": {
+    "max_head_m": 6,
+    "max_flow_m3h": 3.5,
+    "power_w": 65,
+    "connection": "резьба G 1½",
+    "mounting": "inline"
+   },
+   "note": "Паспортная кривая 3-й скорости. Аппроксимация H(Q)=Hmax·(1−(Q/Qmax)²); на скоростях I/II напор и расход ниже — сверить с паспортом.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "pump_ups_25_80",
+   "name": "Grundfos UPS 25-80",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 84,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 20,
+     "y": 8,
+     "w": 44,
+     "h": 44,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M32 18 L32 42 L56 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 38,
+     "y": 26,
+     "w": 8,
+     "h": 8,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "text",
+     "x": 42,
+     "y": 44,
+     "w": 0,
+     "h": 9,
+     "text": "НАСОС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 84,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "circulation"
+   ],
+   "params": {
+    "max_head_m": 8,
+    "max_flow_m3h": 4.7,
+    "power_w": 95,
+    "connection": "резьба G 1½",
+    "mounting": "inline"
+   },
+   "note": "Паспортная кривая 3-й скорости. Аппроксимация H(Q)=Hmax·(1−(Q/Qmax)²); на скоростях I/II напор и расход ниже — сверить с паспортом.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "pump_group_ready",
+   "name": "Готовая насосная группа",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 150,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 110,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 28,
+     "y": 35,
+     "w": 40,
+     "h": 40,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M38 44 L38 66 L60 55 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 91,
+     "y": 27,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 91,
+     "y": 36,
+     "w": 18,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 100,
+     "y": 27,
+     "w": 0,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 84,
+     "y": 66,
+     "w": 32,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 35,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 82,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "НАС.ГРУППА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 35
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 82
+    }
+   ],
+   "roles": [
+    "circulation",
+    "distribution"
+   ],
+   "params": {
+    "dn": 25,
+    "composition": "насос + шаровые краны + обратный клапан + байпас",
+    "max_pressure_bar": 10
+   },
+   "note": "Ускоряет монтаж и обслуживание.",
+   "hidden": false,
+   "alternatives": [
+    "pump_circulation"
+   ]
+  },
+  {
+   "id": "pump_group_underfloor",
+   "name": "Насосная группа тёплого пола",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 150,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 110,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 28,
+     "y": 35,
+     "w": 40,
+     "h": 40,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M38 44 L38 66 L60 55 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 91,
+     "y": 27,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 91,
+     "y": 36,
+     "w": 18,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 100,
+     "y": 27,
+     "w": 0,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 84,
+     "y": 66,
+     "w": 32,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 35,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 82,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "НАС.ГРУППА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 35
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 82
+    },
+    {
+     "id": "s2",
+     "k": "supply",
+     "x": 150,
+     "y": 35
+    },
+    {
+     "id": "r2",
+     "k": "return",
+     "x": 150,
+     "y": 82
+    }
+   ],
+   "roles": [
+    "circulation",
+    "distribution"
+   ],
+   "params": {
+    "dn": 25,
+    "composition": "насос + смесительный узел + краны",
+    "max_temp_c": 60
+   },
+   "note": "Готовый узел для нескольких петель.",
+   "hidden": false,
+   "alternatives": [
+    "mixing_unit_underfloor",
+    "pump_group_ready"
+   ]
+  },
+  {
+   "id": "radiator_aluminium",
+   "name": "Алюминиевый радиатор",
+   "category": "consumers",
+   "cls": "модель",
+   "w": 120,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 120,
+     "h": 80,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 12,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 48,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 60,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 72,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 84,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 96,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 108,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "РАДИАТОР",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 60
+    },
+    {
+     "id": "av",
+     "k": "air",
+     "x": 120,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "dr",
+     "k": "drain",
+     "x": 120,
+     "y": 80,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heating_device"
+   ],
+   "params": {
+    "sections": "4–16",
+    "max_temp_c": 95,
+    "max_pressure_bar": 10,
+    "connection": "боковое/диагональное"
+   },
+   "note": "Не применять с медью без разделителя и в открытых системах без водоподготовки.",
+   "hidden": false,
+   "alternatives": [
+    "radiator_bimetal",
+    "radiator_panel_steel"
+   ]
+  },
+  {
+   "id": "radiator_bimetal",
+   "name": "Биметаллический радиатор",
+   "category": "consumers",
+   "cls": "модель",
+   "w": 120,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 120,
+     "h": 80,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 12,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 48,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 60,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 72,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 84,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 96,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 108,
+     "y": 8,
+     "w": 0,
+     "h": 64,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "РАДИАТОР",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 60
+    },
+    {
+     "id": "av",
+     "k": "air",
+     "x": 120,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "dr",
+     "k": "drain",
+     "x": 120,
+     "y": 80,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heating_device"
+   ],
+   "params": {
+    "sections": "4–16",
+    "max_temp_c": 95,
+    "max_pressure_bar": 25,
+    "connection": "боковое/диагональное"
+   },
+   "note": "Для систем с повышенным давлением.",
+   "hidden": false,
+   "alternatives": [
+    "radiator_panel_steel"
+   ]
+  },
+  {
+   "id": "radiator_sectional_cast_iron",
+   "name": "Чугунный секционный радиатор",
+   "category": "consumers",
+   "cls": "модель",
+   "w": 130,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 130,
+     "h": 80,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "ellipse",
+     "x": 11,
+     "y": 10,
+     "w": 18,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 33,
+     "y": 10,
+     "w": 18,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 55,
+     "y": 10,
+     "w": 18,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 77,
+     "y": 10,
+     "w": 18,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 99,
+     "y": 10,
+     "w": 18,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 65,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "СЕКЦИИ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 60
+    },
+    {
+     "id": "av",
+     "k": "air",
+     "x": 130,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "dr",
+     "k": "drain",
+     "x": 130,
+     "y": 80,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "heating_device"
+   ],
+   "params": {
+    "sections": "4–20",
+    "max_temp_c": 95,
+    "max_pressure_bar": 6,
+    "thermal_inertia": "высокая"
+   },
+   "note": "Терпит грязный теплоноситель и естественную циркуляцию.",
+   "hidden": false,
+   "alternatives": [
+    "radiator_bimetal",
+    "radiator_panel_steel"
+   ]
+  },
+  {
+   "id": "zone_valve",
+   "name": "Зональный клапан",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 70,
+   "h": 56,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 26,
+     "w": 70,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 22,
+     "w": 20,
+     "h": 20,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 23,
+     "y": 2,
+     "w": 24,
+     "h": 18,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 35,
+     "y": 20,
+     "w": 0,
+     "h": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 32
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 70,
+     "y": 32
+    }
+   ],
+   "roles": [
+    "isolation",
+    "regulation"
+   ],
+   "params": {
+    "dn": 20,
+    "pn_bar": 10,
+    "type": "шаровой с приводом/термоприводом"
+   },
+   "note": "Отключение отдельных зон.",
+   "hidden": false,
+   "alternatives": [
+    "valve_motorized"
+   ]
+  },
+  {
+   "id": "pipe_compensator",
+   "name": "Компенсатор трубопровода",
+   "category": "pipes_fittings",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 15,
+     "w": 60,
+     "h": 10,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 18,
+     "y": 10,
+     "w": 24,
+     "h": 20,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 15,
+     "w": 12,
+     "h": 10,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 15,
+     "w": 12,
+     "h": 10,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "fitting"
+   ],
+   "params": {
+    "dn": 20,
+    "type": "сильфонный/П-образный",
+    "max_temp_c": 95
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "valve_diverting_3way",
+   "name": "Трёхходовой разделительный клапан",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 70,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 17,
+     "y": 12,
+     "w": 36,
+     "h": 36,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 35,
+     "y": 12,
+     "w": 0,
+     "h": 36,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 17,
+     "y": 30,
+     "w": 36,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 32,
+     "y": 27,
+     "w": 6,
+     "h": 6,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 70,
+     "y": 30
+    },
+    {
+     "id": "c",
+     "k": "any",
+     "x": 35,
+     "y": 60
+    }
+   ],
+   "roles": [
+    "regulation",
+    "distribution"
+   ],
+   "params": {
+    "dn": 20,
+    "pn_bar": 10,
+    "type": "с приводом"
+   },
+   "note": "Переключает поток между контурами (бойлер/отопление).",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "valve_gas_shutoff",
+   "name": "Кран газовый",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "isolation",
+    "combustion_safety"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 6,
+    "type": "шаровой, газовый",
+    "connection": "резьба"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "valve_gas_solenoid",
+   "name": "Газовый электромагнитный клапан",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "isolation",
+    "combustion_safety"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 6,
+    "voltage": "230 В",
+    "type": "нормально закрытый"
+   },
+   "note": "Отсекает газ по сигналу датчика утечки/пожара.",
+   "hidden": false,
+   "alternatives": [
+    "valve_gas_shutoff"
+   ]
+  },
+  {
+   "id": "valve_motorized",
+   "name": "Клапан с электроприводом",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "isolation",
+    "automation"
+   ],
+   "params": {
+    "dn": 20,
+    "pn_bar": 10,
+    "actuator": "230 В/24 В",
+    "type": "шаровой/сегментный"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_solenoid",
+    "zone_valve"
+   ]
+  },
+  {
+   "id": "valve_radiator_lockable",
+   "name": "Запорный клапан радиатора",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "isolation",
+    "balancing"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 10,
+    "type": "запорно-балансировочный"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_ball_main"
+   ]
+  },
+  {
+   "id": "valve_solenoid",
+   "name": "Соленоидный клапан",
+   "category": "shutoff_valves",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "isolation",
+    "automation"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 10,
+    "voltage": "230 В/24 В",
+    "type": "нормально закрытый"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_motorized"
+   ]
+  },
+  {
+   "id": "air_separator",
+   "name": "Воздухоотделитель",
+   "category": "safety_air",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 24,
+     "w": 60,
+     "h": 22,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 18,
+     "y": 10,
+     "w": 24,
+     "h": 24,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 58 L42 58 M22 62 L38 62 M26 66 L34 66",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 35,
+     "w": 60,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 35
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 35
+    }
+   ],
+   "roles": [
+    "air_vent"
+   ],
+   "params": {
+    "dn": 20,
+    "max_temp_c": 110,
+    "max_pressure_bar": 10,
+    "mounting": "подача/верхняя точка"
+   },
+   "note": "Удаляет микропузырьки и шум.",
+   "hidden": false,
+   "alternatives": [
+    "air_vent_auto"
+   ]
+  },
+  {
+   "id": "safety_group_boiler",
+   "name": "Группа безопасности котла",
+   "category": "safety_air",
+   "cls": "модель",
+   "w": 100,
+   "h": 120,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 120,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 23,
+     "y": 71,
+     "w": 26,
+     "h": 26,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 23,
+     "y": 84,
+     "w": 26,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 71,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 59,
+     "y": 39,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 68,
+     "y": 30,
+     "w": 0,
+     "h": 9,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 23,
+     "y": 23,
+     "w": 22,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 34,
+     "y": 26,
+     "w": 6,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 84,
+     "w": 23,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 68,
+     "y": 57,
+     "w": 0,
+     "h": 27,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 104,
+     "w": 0,
+     "h": 9,
+     "text": "ГР.БЕЗОП.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 84
+    },
+    {
+     "id": "drain",
+     "k": "drain",
+     "x": 50,
+     "y": 120,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "safety"
+   ],
+   "params": {
+    "composition": "предохранительный клапан + воздухоотводчик + манометр",
+    "set_pressure_bar": "1,5–3,0",
+    "dn": 15,
+    "composition_ids": [
+     "safety_valve",
+     "air_vent_auto"
+    ]
+   },
+   "note": "Ставится на подаче у котла до первой запорной арматуры. Компактное исполнение — вариант аннотации.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "regulator_differential_pressure",
+   "name": "Регулятор перепада давления",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "regulation",
+    "balancing"
+   ],
+   "params": {
+    "dn": 20,
+    "set_pressure_bar": "0,1–0,5",
+    "pn_bar": 16
+   },
+   "note": "Стабилизирует перепад при переменном расходе.",
+   "hidden": false,
+   "alternatives": [
+    "valve_balancing_automatic"
+   ]
+  },
+  {
+   "id": "set_radiator_control",
+   "name": "Комплект управления радиатором",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "regulation"
+   ],
+   "params": {
+    "composition": "термостатический клапан + термоголовка + запорный клапан",
+    "dn": 15,
+    "kv": "0,5–1,5",
+    "pn_bar": 10,
+    "type": "двухходовой"
+   },
+   "note": "Комплект на подаче прибора: клапан, термоголовка и запорный клапан. Вариант исполнения — аннотация.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "valve_balancing_automatic",
+   "name": "Автоматический балансировочный клапан",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "balancing"
+   ],
+   "params": {
+    "dn": 15,
+    "kv": "1–15",
+    "pn_bar": 16,
+    "purpose": "постоянный расход/перепад"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_balancing_manual"
+   ]
+  },
+  {
+   "id": "valve_balancing_manual",
+   "name": "Балансировочный клапан ручной",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "balancing"
+   ],
+   "params": {
+    "dn": 15,
+    "kv": "1–15",
+    "pn_bar": 16,
+    "connection": "резьба"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "valve_bypass_auto",
+   "name": "Байпасный клапан автоматический",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "regulation",
+    "protection"
+   ],
+   "params": {
+    "dn": 15,
+    "set_pressure_bar": "0,2–0,5",
+    "pn_bar": 10
+   },
+   "note": "Защищает насос при закрытии клапанов.",
+   "hidden": false,
+   "alternatives": [
+    "circulation_bypass_jumper"
+   ]
+  },
+  {
+   "id": "valve_mixing_4way",
+   "name": "Четырёхходовой смесительный клапан",
+   "category": "regulation",
+   "cls": "символ",
+   "w": 70,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 17,
+     "y": 12,
+     "w": 36,
+     "h": 36,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 35,
+     "y": 12,
+     "w": 0,
+     "h": 36,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 17,
+     "y": 30,
+     "w": 36,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 32,
+     "y": 27,
+     "w": 6,
+     "h": 6,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 70,
+     "y": 30
+    },
+    {
+     "id": "c",
+     "k": "any",
+     "x": 35,
+     "y": 60
+    },
+    {
+     "id": "d",
+     "k": "any",
+     "x": 35,
+     "y": 0
+    }
+   ],
+   "roles": [
+    "regulation"
+   ],
+   "params": {
+    "dn": 25,
+    "kv": "4–40",
+    "pn_bar": 10,
+    "control": "привод"
+   },
+   "note": "Точное смешение и защита котла от конденсата.",
+   "hidden": false,
+   "alternatives": [
+    "valve_mixing_3way"
+   ]
+  },
+  {
+   "id": "coolant_dosing_unit",
+   "name": "Узел дозирования теплоносителя",
+   "category": "water_treatment",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "water_treatment"
+   ],
+   "params": {
+    "flow_m3h": "0,5–3",
+    "dosing": "антифриз/ингибитор",
+    "connection": "1/2"
+   },
+   "note": "Для систем с антифризом и защиты от коррозии.",
+   "hidden": false,
+   "alternatives": [
+    "water_softener"
+   ]
+  },
+  {
+   "id": "dirt_separator",
+   "name": "Шламоотделитель",
+   "category": "water_treatment",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 24,
+     "w": 60,
+     "h": 22,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 18,
+     "y": 10,
+     "w": 24,
+     "h": 24,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 58 L42 58 M22 62 L38 62 M26 66 L34 66",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 35,
+     "w": 60,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 35
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 35
+    }
+   ],
+   "roles": [
+    "filtration",
+    "air_vent"
+   ],
+   "params": {
+    "dn": 20,
+    "pn_bar": 10,
+    "purpose": "шлам + воздух"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "air_separator",
+    "filter_mud_sump"
+   ]
+  },
+  {
+   "id": "filter_fine",
+   "name": "Фильтр тонкой очистки",
+   "category": "water_treatment",
+   "cls": "символ",
+   "w": 60,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 20,
+     "w": 60,
+     "h": 20,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 20,
+     "y": 0,
+     "w": 20,
+     "h": 20,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "filtration"
+   ],
+   "params": {
+    "dn": 15,
+    "filtration_um": "1–50",
+    "pn_bar": 10,
+    "type": "картриджный/тонкой очистки"
+   },
+   "note": "Картриджный вариант — аннотация.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "scale_inhibitor",
+   "name": "Ингибитор накипи",
+   "category": "water_treatment",
+   "cls": "символ",
+   "w": 60,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 20,
+     "w": 60,
+     "h": 20,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 20,
+     "y": 0,
+     "w": 20,
+     "h": 20,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 6,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 30
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 30
+    }
+   ],
+   "roles": [
+    "water_treatment"
+   ],
+   "params": {
+    "type": "электронный/полифосфатный",
+    "flow_m3h": "0,5–3",
+    "connection": "1/2–1"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "water_softener"
+   ]
+  },
+  {
+   "id": "water_softener",
+   "name": "Умягчитель воды",
+   "category": "water_treatment",
+   "cls": "модель",
+   "w": 70,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 8,
+     "y": 4,
+     "w": 54,
+     "h": 142,
+     "rx": 16,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 24,
+     "w": 20,
+     "h": 20,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 35,
+     "y": 44,
+     "w": 0,
+     "h": 88,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 16,
+     "y": 96,
+     "w": 38,
+     "h": 10,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 35,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "ВОДОПОДГ.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "cold",
+     "x": 0,
+     "y": 44
+    },
+    {
+     "id": "b",
+     "k": "cold",
+     "x": 70,
+     "y": 116
+    }
+   ],
+   "roles": [
+    "water_treatment"
+   ],
+   "params": {
+    "flow_m3h": "0,5–3",
+    "resin_l": "10–30",
+    "connection": "1/2–1"
+   },
+   "note": "Для жёсткой воды и защиты теплообменников.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "flow_meter",
+   "name": "Расходомер",
+   "category": "distribution",
+   "cls": "символ",
+   "w": 54,
+   "h": 54,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 7,
+     "y": 7,
+     "w": 40,
+     "h": 40,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 27,
+     "y": 16,
+     "w": 9,
+     "h": 11,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 25,
+     "w": 4,
+     "h": 4,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 27
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 54,
+     "y": 27
+    }
+   ],
+   "roles": [
+    "instrumentation"
+   ],
+   "params": {
+    "dn": 15,
+    "range_m3h": "0,1–10",
+    "output": "импульс/4–20 мА"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "heat_meter"
+   ]
+  },
+  {
+   "id": "heat_meter",
+   "name": "Теплосчётчик",
+   "category": "distribution",
+   "cls": "символ",
+   "w": 54,
+   "h": 54,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 7,
+     "y": 7,
+     "w": 40,
+     "h": 40,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 27,
+     "y": 16,
+     "w": 9,
+     "h": 11,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 25,
+     "y": 25,
+     "w": 4,
+     "h": 4,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 27
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 54,
+     "y": 27
+    }
+   ],
+   "roles": [
+    "instrumentation"
+   ],
+   "params": {
+    "dn": 15,
+    "range_m3h": "0,1–10",
+    "sensors": "PT1000/NTC",
+    "output": "M-Bus/импульс"
+   },
+   "note": "Для учёта тепла и диагностики.",
+   "hidden": false,
+   "alternatives": [
+    "flow_meter"
+   ]
+  },
+  {
+   "id": "assembly_drain",
+   "name": "Узел слива",
+   "category": "fill_drain",
+   "cls": "модель",
+   "w": 110,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 10,
+     "w": 110,
+     "h": 60,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 29,
+     "y": 29,
+     "w": 22,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 29,
+     "y": 40,
+     "w": 22,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 29,
+     "w": 0,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 70,
+     "y": 32,
+     "w": 24,
+     "h": 16,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 55,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "УЗЕЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 40
+    },
+    {
+     "id": "drain",
+     "k": "drain",
+     "x": 55,
+     "y": 80,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "drain"
+   ],
+   "params": {
+    "composition": "кран + шланг + футорка",
+    "dn": 15
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_drain"
+   ]
+  },
+  {
+   "id": "assembly_fill",
+   "name": "Узел подпитки",
+   "category": "fill_drain",
+   "cls": "модель",
+   "w": 110,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 10,
+     "w": 110,
+     "h": 60,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 29,
+     "y": 29,
+     "w": 22,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 29,
+     "y": 40,
+     "w": 22,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 40,
+     "y": 29,
+     "w": 0,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 70,
+     "y": 32,
+     "w": 24,
+     "h": 16,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 55,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "УЗЕЛ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "cold",
+     "x": 0,
+     "y": 40
+    },
+    {
+     "id": "b",
+     "k": "return",
+     "x": 110,
+     "y": 40
+    }
+   ],
+   "roles": [
+    "fill"
+   ],
+   "params": {
+    "composition": "кран + обратный клапан + редуктор",
+    "dn": 15
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_fill"
+   ]
+  },
+  {
+   "id": "valve_fill",
+   "name": "Кран подпитки",
+   "category": "fill_drain",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "fill"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 10,
+    "connection": "резьба"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_check"
+   ]
+  },
+  {
+   "id": "chimney_coaxial",
+   "name": "Коаксиальный дымоход",
+   "category": "chimneys_safety",
+   "cls": "модель",
+   "w": 80,
+   "h": 160,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 10,
+     "y": 0,
+     "w": 60,
+     "h": 160,
+     "rx": 5,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 0,
+     "w": 36,
+     "h": 160,
+     "rx": 3,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 0,
+     "w": 20,
+     "h": 160,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 10,
+     "y": 54,
+     "w": 60,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 10,
+     "y": 108,
+     "w": 60,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 40,
+     "y": 144,
+     "w": 0,
+     "h": 9,
+     "text": "КОАКС.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 40,
+     "y": 160,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "flue"
+   ],
+   "params": {
+    "diameter_mm": "60/100–80/125",
+    "material": "нержавеющая сталь/алюминий",
+    "max_temp_c": 200
+   },
+   "note": "Для газовых котлов с закрытой камерой сгорания.",
+   "hidden": false,
+   "alternatives": [
+    "chimney_stainless_insulated"
+   ]
+  },
+  {
+   "id": "chimney_condensate_trap",
+   "name": "Конденсатоотводчик дымохода",
+   "category": "chimneys_safety",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 30,
+     "h": 70,
+     "rx": 3,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 23,
+     "y": 0,
+     "w": 14,
+     "h": 70,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 22,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 48,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "flue",
+     "x": 30,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "b",
+     "k": "flue",
+     "x": 30,
+     "y": 70,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "flue"
+   ],
+   "params": {
+    "connection": "1/2–3/4",
+    "material": "пластик/нержавеющая сталь",
+    "max_temp_c": 100,
+    "diameter_mm": "60/100–80/125"
+   },
+   "note": "Адаптер дымохода с конденсатоотводом — вариант аннотации.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "chimney_stainless_insulated",
+   "name": "Дымоход нержавеющий утеплённый",
+   "category": "chimneys_safety",
+   "cls": "модель",
+   "w": 70,
+   "h": 160,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 40,
+     "h": 160,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 25,
+     "y": 0,
+     "w": 20,
+     "h": 160,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 42,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 84,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 126,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 35,
+     "y": 144,
+     "w": 0,
+     "h": 9,
+     "text": "ДЫМОХОД",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 35,
+     "y": 160,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "flue"
+   ],
+   "params": {
+    "diameter_mm": "100–200",
+    "material": "AISI 316L",
+    "insulation_mm": "30–50",
+    "max_temp_c": 600
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "chimney_stainless_single"
+   ]
+  },
+  {
+   "id": "chimney_stainless_single",
+   "name": "Дымоход нержавеющий одностенный",
+   "category": "chimneys_safety",
+   "cls": "модель",
+   "w": 70,
+   "h": 160,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 40,
+     "h": 160,
+     "rx": 4,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 25,
+     "y": 0,
+     "w": 20,
+     "h": 160,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 42,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 84,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 126,
+     "w": 40,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 35,
+     "y": 144,
+     "w": 0,
+     "h": 9,
+     "text": "ДЫМОХОД",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "flue",
+     "k": "flue",
+     "x": 35,
+     "y": 160,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "flue"
+   ],
+   "params": {
+    "diameter_mm": "100–200",
+    "material": "AISI 316L",
+    "max_temp_c": 600
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "chimney_stainless_insulated"
+   ]
+  },
+  {
+   "id": "draft_stabilizer",
+   "name": "Стабилизатор тяги",
+   "category": "chimneys_safety",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 30,
+     "h": 70,
+     "rx": 3,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 23,
+     "y": 0,
+     "w": 14,
+     "h": 70,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 22,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 48,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "flue",
+     "x": 30,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "b",
+     "k": "flue",
+     "x": 30,
+     "y": 70,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "flue",
+    "protection"
+   ],
+   "params": {
+    "diameter_mm": "100–200",
+    "material": "нержавеющая сталь",
+    "type": "механический"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "fire_damper",
+   "name": "Противопожарный клапан",
+   "category": "chimneys_safety",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 30,
+     "h": 70,
+     "rx": 3,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 23,
+     "y": 0,
+     "w": 14,
+     "h": 70,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 22,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 48,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "flue",
+     "x": 30,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "b",
+     "k": "flue",
+     "x": 30,
+     "y": 70,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "combustion_safety"
+   ],
+   "params": {
+    "dn": 100,
+    "fire_rating": "EI 30–EI 120",
+    "drive": "механический/электропривод"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "fire_stop_coupling"
+   ]
+  },
+  {
+   "id": "fire_stop_coupling",
+   "name": "Противопожарная муфта",
+   "category": "chimneys_safety",
+   "cls": "символ",
+   "w": 60,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 15,
+     "y": 0,
+     "w": 30,
+     "h": 70,
+     "rx": 3,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 23,
+     "y": 0,
+     "w": 14,
+     "h": 70,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 22,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 15,
+     "y": 48,
+     "w": 30,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "flue",
+     "x": 30,
+     "y": 0,
+     "opt": true
+    },
+    {
+     "id": "b",
+     "k": "flue",
+     "x": 30,
+     "y": 70,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "combustion_safety"
+   ],
+   "params": {
+    "dn": 50,
+    "fire_rating": "EI 30–EI 120",
+    "material": "нержавеющая сталь"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "fire_damper"
+   ]
+  },
+  {
+   "id": "valve_gas_leak_shutoff",
+   "name": "Клапан-отсекатель газа",
+   "category": "chimneys_safety",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "combustion_safety"
+   ],
+   "params": {
+    "dn": 15,
+    "pn_bar": 6,
+    "voltage": "230 В",
+    "type": "нормально закрытый"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_gas_solenoid"
+   ]
+  },
+  {
+   "id": "anti_condensation_unit",
+   "name": "Узел антиконденсации (термостатический байпас котла)",
+   "category": "distribution",
+   "cls": "модель",
+   "w": 140,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 140,
+     "h": 110,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 35,
+     "y": 41,
+     "w": 34,
+     "h": 34,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M43 49 L43 67 L62 58 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 34,
+     "w": 140,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 82,
+     "w": 140,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 96,
+     "y": 34,
+     "w": 0,
+     "h": 48,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 70,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "АНТИКОНД.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 34
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 82
+    },
+    {
+     "id": "b",
+     "k": "supply",
+     "x": 140,
+     "y": 34
+    }
+   ],
+   "roles": [
+    "regulation",
+    "protection"
+   ],
+   "params": {
+    "purpose": "поддержание температуры обратки котла; твёрдотопливные и неконденсационные котлы",
+    "return_temp_c": "55–60",
+    "composition": "термостатический трёхходовой клапан + байпас"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": [
+    "valve_mixing_3way",
+    "valve_bypass_auto"
+   ]
+  },
+  {
+   "id": "safety_heat_dump_loop",
+   "name": "Контур аварийного теплосброса твёрдотопливного котла",
+   "category": "safety_air",
+   "cls": "модель",
+   "w": 140,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 140,
+     "h": 110,
+     "rx": 6,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M24 22 H116 V40 H24 V58 H116 V76 H24",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 107,
+     "y": 81,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 70,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "ТЕПЛОСБРОС",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 34
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 80
+    }
+   ],
+   "roles": [
+    "safety",
+    "protection"
+   ],
+   "params": {
+    "purpose": "аварийный отвод тепла при перегреве",
+    "connection": "гравитационный контур или охлаждающий теплообменник"
+   },
+   "note": "не заменяет предохранительный клапан",
+   "hidden": false,
+   "alternatives": [
+    "valve_bypass_auto",
+    "buffer_tank_heating"
+   ]
+  },
+  {
+   "id": "solar_pump_group",
+   "name": "Насосная группа солнечного контура",
+   "category": "circulation",
+   "cls": "модель",
+   "w": 150,
+   "h": 110,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 110,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 28,
+     "y": 35,
+     "w": 40,
+     "h": 40,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M38 44 L38 66 L60 55 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "circle",
+     "x": 91,
+     "y": 27,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 91,
+     "y": 36,
+     "w": 18,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 100,
+     "y": 27,
+     "w": 0,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 84,
+     "y": 66,
+     "w": 32,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 35,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 82,
+     "w": 150,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 94,
+     "w": 0,
+     "h": 9,
+     "text": "НАС.ГРУППА",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "glycol",
+     "x": 0,
+     "y": 35
+    },
+    {
+     "id": "r",
+     "k": "glycol",
+     "x": 0,
+     "y": 82
+    }
+   ],
+   "roles": [
+    "circulation",
+    "solar"
+   ],
+   "params": {
+    "flow_m3h": "0,5–3",
+    "head_m": "4–12",
+    "max_temp_c": 130,
+    "glycol": "до 50 %"
+   },
+   "note": "Насос, обратный клапан, запорная арматура и воздухоотвод для солнечного контура.",
+   "hidden": false,
+   "alternatives": [
+    "pump_group_ready",
+    "pump_circulation"
+   ]
+  },
+  {
+   "id": "solar_safety_group",
+   "name": "Группа безопасности солнечного контура",
+   "category": "safety_air",
+   "cls": "модель",
+   "w": 100,
+   "h": 120,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 120,
+     "rx": 6,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 23,
+     "y": 71,
+     "w": 26,
+     "h": 26,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 23,
+     "y": 84,
+     "w": 26,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 36,
+     "y": 71,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 59,
+     "y": 39,
+     "w": 18,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 68,
+     "y": 30,
+     "w": 0,
+     "h": 9,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 23,
+     "y": 23,
+     "w": 22,
+     "h": 22,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 34,
+     "y": 26,
+     "w": 6,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 84,
+     "w": 23,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 68,
+     "y": 57,
+     "w": 0,
+     "h": 27,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 104,
+     "w": 0,
+     "h": 9,
+     "text": "ГР.БЕЗОП.",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "s",
+     "k": "glycol",
+     "x": 0,
+     "y": 84
+    },
+    {
+     "id": "drain",
+     "k": "drain",
+     "x": 50,
+     "y": 120,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "safety"
+   ],
+   "params": {
+    "set_pressure_bar": "6",
+    "dn": 15,
+    "composition": "клапан + воздухоотвод + манометр"
+   },
+   "note": "Отдельная группа безопасности, рассчитанная на стагнацию и гликоль.",
+   "hidden": false,
+   "alternatives": [
+    "safety_group_boiler"
+   ]
+  },
+  {
+   "id": "solar_expansion_tank",
+   "name": "Расширительный бак солнечного контура",
+   "category": "safety_air",
+   "cls": "модель",
+   "w": 70,
+   "h": 100,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 5,
+     "y": 28,
+     "w": 60,
+     "h": 60,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "rect",
+     "x": 29,
+     "y": 4,
+     "w": 12,
+     "h": 20,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 12,
+     "y": 58,
+     "w": 46,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 35,
+     "y": 84,
+     "w": 0,
+     "h": 14,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 35,
+     "y": 84,
+     "w": 0,
+     "h": 9,
+     "text": "РБ",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "p",
+     "k": "glycol",
+     "x": 35,
+     "y": 100
+    }
+   ],
+   "roles": [
+    "expansion"
+   ],
+   "params": {
+    "volume_l": "8–80",
+    "precharge_bar": "2,5–4",
+    "max_temp_c": 130,
+    "media": "гликоль"
+   },
+   "note": "Объём с запасом на стагнацию и паровую подушку.",
+   "hidden": false,
+   "alternatives": [
+    "expansion_tank_membrane_heating"
+   ]
+  },
+  {
+   "id": "dhw_tank_solar_coil",
+   "name": "Бойлер с нижним змеевиком для солнечного контура",
+   "category": "storage_dhw",
+   "cls": "модель",
+   "w": 100,
+   "h": 150,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 5,
+     "y": 5,
+     "w": 90,
+     "h": 140,
+     "rx": 24,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "ellipse",
+     "x": 12,
+     "y": 13,
+     "w": 76,
+     "h": 18,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M18 40 Q32 54 18 68",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 50,
+     "y": 40,
+     "w": 0,
+     "h": 78,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 50,
+     "y": 134,
+     "w": 0,
+     "h": 9,
+     "text": "БАК",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "cw",
+     "k": "cold",
+     "x": 100,
+     "y": 40
+    },
+    {
+     "id": "hw",
+     "k": "hot",
+     "x": 100,
+     "y": 110
+    },
+    {
+     "id": "s",
+     "k": "supply",
+     "x": 0,
+     "y": 34
+    },
+    {
+     "id": "r",
+     "k": "return",
+     "x": 0,
+     "y": 116
+    },
+    {
+     "id": "x1",
+     "k": "glycol",
+     "x": 32,
+     "y": 150
+    },
+    {
+     "id": "x2",
+     "k": "glycol",
+     "x": 68,
+     "y": 150
+    }
+   ],
+   "roles": [
+    "storage",
+    "dhw_source"
+   ],
+   "params": {
+    "volume_l": "150–500",
+    "max_pressure_bar": 10,
+    "material": "эмаль/нержавейка"
+   },
+   "note": "Нижний змеевик — под солнце, верхний — под котёл.",
+   "hidden": false,
+   "alternatives": [
+    "dhw_indirect_tank"
+   ]
+  },
+  {
+   "id": "fuel_tank_diesel",
+   "name": "Топливный бак дизельный",
+   "category": "fuel_storage",
+   "cls": "модель",
+   "w": 150,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 10,
+     "w": 150,
+     "h": 60,
+     "rx": 30,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 18,
+     "y": 20,
+     "w": 114,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 18,
+     "y": 60,
+     "w": 114,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 64,
+     "y": 0,
+     "w": 20,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "ТОПЛИВО",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "fuel",
+     "x": 150,
+     "y": 26,
+     "opt": true
+    },
+    {
+     "id": "b",
+     "k": "fuel",
+     "x": 150,
+     "y": 54,
+     "opt": true
+    }
+   ],
+   "roles": [
+    "fuel_storage"
+   ],
+   "params": {
+    "volume_l": "500–5000",
+    "material": "сталь/пластик",
+    "bund": "поддон/двойная стенка",
+    "connection": "залив/дыхание"
+   },
+   "note": "Хранение дизтоплива с поддоном, дыхательной вентиляцией и уклоном к отстойнику.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "fuel_tank_propane",
+   "name": "Газгольдер (пропан)",
+   "category": "fuel_storage",
+   "cls": "модель",
+   "w": 150,
+   "h": 80,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 10,
+     "w": 150,
+     "h": 60,
+     "rx": 30,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 18,
+     "y": 20,
+     "w": 114,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 18,
+     "y": 60,
+     "w": 114,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "rect",
+     "x": 64,
+     "y": 0,
+     "w": 20,
+     "h": 12,
+     "rx": 2,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "text",
+     "x": 75,
+     "y": 64,
+     "w": 0,
+     "h": 9,
+     "text": "ТОПЛИВО",
+     "size": 8,
+     "fill": "#c9d4de",
+     "stroke": "none",
+     "sw": 0,
+     "anchor": "middle"
+    }
+   ],
+   "ports": [
+    {
+     "id": "g",
+     "k": "gas",
+     "x": 0,
+     "y": 40
+    }
+   ],
+   "roles": [
+    "fuel_storage"
+   ],
+   "params": {
+    "volume_l": "1000–5000",
+    "type": "газгольдер/баллоны",
+    "pressure_bar": "1,6–16",
+    "connection": "редуктор"
+   },
+   "note": "Хранение пропана; редуктор, отсекатель и датчик утечки — обязательны.",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "fuel_filter",
+   "name": "Топливный фильтр",
+   "category": "fuel_storage",
+   "cls": "символ",
+   "w": 60,
+   "h": 40,
+   "shapes": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 14,
+     "w": 60,
+     "h": 12,
+     "rx": 2,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M20 20 L30 10 L30 30 Z M40 20 L30 10 L30 30 Z",
+     "fill": "#b0bec5",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 30,
+     "y": 2,
+     "w": 0,
+     "h": 8,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 24,
+     "y": 2,
+     "w": 12,
+     "h": 0,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "k": "any",
+     "x": 0,
+     "y": 20
+    },
+    {
+     "id": "b",
+     "k": "any",
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "roles": [
+    "filtration"
+   ],
+   "params": {
+    "type": "сетчатый/картриджный",
+    "filtration_um": "5–50",
+    "dn": 15,
+    "pn_bar": 10
+   },
+   "note": "Защита горелки от воды и механических примесей.",
+   "hidden": false,
+   "alternatives": [
+    "filter_fine"
+   ]
+  },
+  {
+   "id": "shower_set",
+   "name": "Душ (смеситель)",
+   "category": "consumers",
+   "cls": "символ",
+   "w": 90,
+   "h": 70,
+   "shapes": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M21 20 L49 6 L55 18 L27 32 Z",
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 32,
+     "y": 30,
+     "w": 2,
+     "h": 14,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 41,
+     "y": 26,
+     "w": 2,
+     "h": 20,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 50,
+     "y": 21,
+     "w": 2,
+     "h": 20,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "d": "M72 37 H58 V20 Q58 16 52 16",
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 0,
+     "w": 90,
+     "h": 70,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 0
+    }
+   ],
+   "ports": [
+    {
+     "id": "hot",
+     "k": "hot",
+     "x": 90,
+     "y": 22
+    },
+    {
+     "id": "cold",
+     "k": "cold",
+     "x": 90,
+     "y": 52
+    }
+   ],
+   "roles": [],
+   "params": {
+    "dn": 15,
+    "connection": "смеситель",
+    "media": "ГВС + ХВС"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
+  },
+  {
+   "id": "thermometer",
+   "name": "Термометр",
+   "category": "regulation",
+   "cls": "модель",
+   "w": 40,
+   "h": 60,
+   "shapes": [
+    {
+     "type": "circle",
+     "x": 11,
+     "y": 3,
+     "w": 18,
+     "h": 18,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 20,
+     "y": 20,
+     "w": 0,
+     "h": 34,
+     "fill": "url(#pm-steel)",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 20,
+     "y": 24,
+     "w": 0,
+     "h": 26,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 1
+    },
+    {
+     "type": "circle",
+     "x": 18,
+     "y": 24,
+     "w": 4,
+     "h": 4,
+     "fill": "#263238",
+     "stroke": "#707d85",
+     "sw": 1.2
+    },
+    {
+     "type": "line",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "h": 60,
+     "fill": "none",
+     "stroke": "#9fb0bf",
+     "sw": 0
+    }
+   ],
+   "ports": [
+    {
+     "id": "p",
+     "k": "any",
+     "x": 20,
+     "y": 60
+    }
+   ],
+   "roles": [],
+   "params": {
+    "dn": 15,
+    "connection": "резьба ½″ радиальная",
+    "scale": "0–120 °C",
+    "media": "любая среда"
+   },
+   "note": "",
+   "hidden": false,
+   "alternatives": []
   }
  ],
  "pumpModels": [

@@ -4,7 +4,7 @@ import { Chrome } from './Chrome';
 import { Board } from './Board';
 import { CatalogPanel, InspectorPanel } from './Sidebar';
 import { CatalogEditor } from './Library';
-import { StartDialog, SettingsDialog, HelpDialog, TourDialog, JournalDialog, SaveTplDialog, CheckPanel, HydraulicsDialog, HouseDialog, Specification, Information } from './Dialogs';
+import { StartDialog, SettingsDialog, HelpDialog, TourDialog, JournalDialog, SaveTplDialog, CheckPanel, HydraulicsDialog, HouseDialog, Specification, Information, AnnotationPanel } from './Dialogs';
 import { Wizard } from './Wizard';
 import { Defs, Toasts } from './ui';
 
@@ -81,6 +81,7 @@ function Shell() {
       {modal === 'check' && <CheckPanel />}
       {modal === 'hydraulics' && <HydraulicsDialog />}
       {modal === 'house' && <HouseDialog />}
+      {modal === 'annotation' && <AnnotationPanel />}
       {modal === 'wizard' && <Wizard />}
       <CatalogEditor />
       <Defs />

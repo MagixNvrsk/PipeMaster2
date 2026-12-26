@@ -29,6 +29,7 @@ export interface HydroZone {
 
 export interface HydroSection {
   id: string;
+  zone: number;
   label: string;
   dn: number;
   material: string;
@@ -124,6 +125,8 @@ export function computeHydraulics(doc: Schema, dict: Record<string, Item>, pl: P
     return roles.includes('radiator') || roles.includes('loop') || roles.includes('exchanger') || roles.includes('basin');
   });
   const pumpZones = [...new Set(pl.pumps.map((p, i) => pl.zones[p.id] || i + 1))];
+  /** ручная длина трубы (link.lengthM), иначе длина по трассе */
+  const effLen = (r: Route) => (r.l.lengthM && r.l.lengthM > 0 ? r.l.lengthM : r.length);
   for (const zone of pumpZones) {
     const pump = pl.pumps.find((p, i) => (pl.zones[p.id] || i + 1) === zone)!;
     const list = consumers.filter((c) => pl.zones[c.id] === zone);
@@ -135,8 +138,10 @@ export function computeHydraulics(doc: Schema, dict: Record<string, Item>, pl: P
     const dn = pump.dn || 25;
     const availableHeadKpa = pump.dP_kPa || getDef(pump, dict)?.params?.dP_kPa || 32;
     // потери: магистраль 30 м + ветки; оцениваем по скоростям
+    const zoneRoutes = routes.filter((r) => (r.zone || 0) === zone);
+    const totalLen = zoneRoutes.reduce((s, r) => s + effLen(r), 0);
     const drop =
-      pipePressureDrop(flowLh, dn, 30) +
+      (totalLen > 0 ? pipePressureDrop(flowLh, dn, Math.max(1, totalLen * 0.5)) : pipePressureDrop(flowLh, dn, 30)) +
       list.reduce((s, c) => s + pipePressureDrop(flowLh / Math.max(1, list.length), getDef(c, dict)?.params?.dn || 16, 25), 0);
     const requiredHeadKpa = Math.round(drop * 1.15);
     const requiredHeadM = (requiredHeadKpa * 1000) / (970 * 9.81);
@@ -161,15 +166,17 @@ export function computeHydraulics(doc: Schema, dict: Record<string, Item>, pl: P
     const zoneInfo = zonesOut.find((z) => z.zone === zone);
     const flowLh = zoneInfo ? zoneInfo.flowLh : 0;
     const dn = r.l.dn;
+    const len = effLen(r);
     return {
       id: r.l.id,
+      zone,
       label: `${r.l.a.el} → ${r.l.b.el}`,
       dn,
       material: r.l.material,
-      lengthM: Math.round(r.length * 10) / 10,
+      lengthM: Math.round(len * 10) / 10,
       flowLh,
       velocityMs: Math.round(pipeVelocity(flowLh, dn) * 100) / 100,
-      dropKpa: Math.round(pipePressureDrop(flowLh, dn, Math.max(0.1, r.length)) * 100) / 100,
+      dropKpa: Math.round(pipePressureDrop(flowLh, dn, Math.max(0.1, len)) * 100) / 100,
     };
   });
   return { zones: zonesOut, sections, pumpModels: models };

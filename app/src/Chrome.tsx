@@ -136,6 +136,7 @@ export function Chrome() {
               <button onClick={exportPng}><ImageIcon size={15} /> Экспорт схемы PNG</button>
               <hr />
               <button onClick={() => { setTab('spec'); setSaveOpen(false); }}><FileText size={15} /> Спецификация</button>
+              <button onClick={() => { app.setModal('annotation'); setSaveOpen(false); }}><FileText size={15} /> Аннотация схемы</button>
               <button onClick={() => { app.setModal('saveTpl'); setSaveOpen(false); }}><Layers size={15} /> Сохранить как шаблон</button>
             </div>
           )}
@@ -181,6 +182,7 @@ export function Chrome() {
             )}
           </div>
           <button className="tb" onClick={resetSim} title="Сбросить симуляцию к началу"><RotateCcw size={15} /><span>Сбросить</span></button>
+          <button className="tb" onClick={() => app.setModal('journal')} title="Журнал событий"><FileText size={15} /><span>Журнал ({sim.log.length})</span></button>
           <span className="sb" style={{ color: 'var(--secondary)', fontSize: 10.5 }}>{DISCLAIMER}</span>
         </div>
       )}

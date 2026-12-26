@@ -80,6 +80,8 @@ export interface Link {
   material: string;
   dir?: number;
   plan?: Pt[];
+  /** ручная длина трубы для гидравлики, м (0/не задано — по трассе 2 мм/px) */
+  lengthM?: number;
   k?: string;
   zone?: number;
   locked?: boolean;

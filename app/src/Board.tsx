@@ -3,7 +3,7 @@ import { MousePointer2, Hand, Plus, Minus, Maximize, Pipette } from 'lucide-reac
 import { useApp, parsePortKey, portKey } from './state';
 import { clamp, fmt, getDef, uid } from './model';
 import { createJoint, describePair, elementRect, findPortSnap, groupMembers, jointGroup, joinClose, type SnapResult } from './routing';
-import { tempColor } from './sim';
+import { isOn, tempColor } from './sim';
 import { Artwork } from './ui';
 import type { Part, Pt, Schema } from './types';
 
@@ -398,6 +398,12 @@ export function Board() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
+        onDoubleClick={(e) => {
+          if (e.target !== svgRef.current) return;
+          const r = svgRef.current!.getBoundingClientRect();
+          const sx = r.width / 2, sy = r.height / 2;
+          setCam((c) => { const wx = (sx - c.tx) / c.zoom, wy = (sy - c.ty) / c.zoom; return { zoom: 1, tx: sx - wx, ty: sy - wy }; });
+        }}
         onContextMenu={(e) => { e.preventDefault(); if (dragRef.current) return; setMenu({ x: e.clientX, y: e.clientY }); }}
       >
         <defs>
@@ -473,6 +479,7 @@ export function Board() {
                 </g>
               );
             }
+            if (doc.settings.hidden.includes('parts')) return null;
             const off = dragOffset(el.id);
             const selected = sel.includes(el.id);
             const isHov = hoverEl === el.id;
@@ -482,6 +489,8 @@ export function Board() {
             const issues = issueMap.get(el.id) || [];
             const worst = issues.some((i: any) => i.level === 'error') ? 'err' : issues.length ? 'warn' : null;
             const isBoiler = (def.roles || []).includes('boiler');
+            const isValve = (def.roles || []).includes('valve');
+            const valveOpen = isValve ? (live ? isOn(sim, el) : !el.closed) : true;
             const isPump = (def.roles || []).includes('pump');
             const isRadiator = (def.roles || []).includes('radiator');
             const isLoop = (def.roles || []).includes('loop');
@@ -540,6 +549,15 @@ export function Board() {
                     <text x={movedRect.r - 2} y={movedRect.t + 2 + 3.5 / zoom} textAnchor="middle" fontSize={11 / zoom} fontWeight={700} fill="#fff">!</text>
                     <title>{issues.map((i: any) => i.message).join('\n')}</title>
                   </g>
+                )}
+                {isValve && (
+                  <g pointerEvents="none">
+                    <rect x={movedRect.l} y={movedRect.t - 18 / zoom} width={66 / zoom} height={15 / zoom} rx={7.5 / zoom} fill={valveOpen ? '#1c7a3f' : '#8f2d27'} opacity={0.94} />
+                    <text x={movedRect.l + 33 / zoom} y={movedRect.t - 7.5 / zoom} textAnchor="middle" fontSize={9.5 / zoom} fontWeight={600} fill="#fff" fontFamily="Inter, sans-serif">{valveOpen ? 'открыт' : 'закрыт'}</text>
+                  </g>
+                )}
+                {!doc.settings.hidden.includes('labels') && (
+                  <text x={(movedRect.l + movedRect.r) / 2} y={movedRect.b + 12 / zoom} textAnchor="middle" fontSize={10 / zoom} fill="var(--secondary, #8a99aa)" fontFamily="Inter, sans-serif" pointerEvents="none">{el.label}</text>
                 )}
               </g>
             );
@@ -683,6 +701,7 @@ export function Board() {
               <button onClick={() => { pasteClipboard(); setMenu(null); }}>Вставить</button>
               <button onClick={() => { selectAll(); setMenu(null); }}>Выбрать всё</button>
               <button onClick={() => { copySelection(); setMenu(null); }}>Копировать</button>
+              <button onClick={() => { if (window.confirm('Очистить схему? Все элементы, трубы и стыки будут удалены.')) { commit((d) => ({ ...d, elements: [], links: [], joints: [] })); setSel([]); setLinkSel(null); } setMenu(null); }} style={{ color: 'var(--red, #ef6b5f)' }}>Очистить схему</button>
               <button onClick={() => { app.setModal('check'); setMenu(null); }}>Проверка схемы</button>
             </>
           )}

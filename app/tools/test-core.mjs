@@ -24,7 +24,7 @@ let bad = [];
 for (const it of lib.catalog) {
   try { validateItem(it, lib); } catch (e) { bad.push(it.id + ': ' + e.message); }
 }
-check('validateItem для 42 позиций', bad.length === 0 && lib.catalog.length === 42, bad.join('; ') || `позиций ${lib.catalog.length}`);
+check('validateItem для всего каталога (115 позиций)', bad.length === 0 && lib.catalog.length === 115, bad.join('; ') || `позиций ${lib.catalog.length}`);
 const m10 = dict['manifold_heating_10'];
 const m8 = dict['manifold_heating_8'];
 const sep5 = dict['hydraulic_separator_manifold_5'];

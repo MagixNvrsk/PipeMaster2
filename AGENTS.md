@@ -7,7 +7,7 @@
 ## Что это
 
 PipeMaster 2 — офлайн-конструктор котельной: React 19 + TypeScript + Vite 6. Редактор схемы
-(SVG, порты, стыки, магнитный снап, группы по стыкам, автотрассировка), каталог 42 позиции,
+(SVG, порты, стыки, магнитный снап, группы по стыкам, автотрассировка), каталог 115 позиций (42 базовых + 73 из PipeMaster 1),
 полноэкранный редактор каталога, мастер 6 шагов + пользовательские шаблоны, валидатор
 (V-01…V-09) и 14 правил, гидравлика с подбором насосов, профиль дома, спецификация,
 живой режим (учебная симуляция).
@@ -43,7 +43,7 @@ npm run offline:build  # app/dist + library.json → local-ofline (site + мон
   `pumpHead`; кривые — `pump_circulation.speedCurves` (UPS 25-40/50/60/80).
 - `blueprint.js` — сборка схемы «Моя котельная» и параметрических вариантов для мастера
   (`makeBoilerScheme`, `radiatorsFromRooms`, `loopsFromRooms`, `schemeSummary`).
-- `library.json` — канон справочника (генерируется `tools/prepare-library.mjs` из `tools/base-library.json`).
+- `library.json` — канон справочника (115 позиций) (генерируется `tools/prepare-library.mjs` из `tools/base-library.json`).
 - `state.tsx` — контекст приложения: проекты, история (250), коммиты, local-first сохранение
   (`pm2_workspace`, `pm2_catalog`, `pm2_projects`, `pm2_active`, `pm2_house`, `pm2_templates_v1`),
   каталог и `saveItem` с `remap`, живой режим, камера, выделение, тосты, подсветка, гидравлика.

@@ -134,6 +134,8 @@ interface Ctx {
   saveItem: (item: Item) => { affected: number; broken: number };
   importCatalog: (items: Item[]) => void;
   resetCatalog: () => void;
+  favorites: string[];
+  toggleFavorite: (id: string) => void;
   templates: TemplateDef[];
   customTemplates: TemplateDef[];
   newProject: (name: string, doc: Schema, live?: boolean) => void;
@@ -171,6 +173,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   workRef.current = work;
   const [house, setHouse] = useState<HouseProfile>(initialHouse);
   const [customTemplates, setCustomTemplates] = useState<TemplateDef[]>(() => loadJSON<TemplateDef[]>('pm2_templates_v1', []));
+  const [favorites, setFavorites] = useState<string[]>(() => loadJSON<string[]>('pm2_favorites_v1', []));
+  useEffect(() => { try { localStorage.setItem('pm2_favorites_v1', JSON.stringify(favorites)); } catch { /* ignore */ } }, [favorites]);
+  const toggleFavorite = (id: string) => setFavorites((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
   const [saveState, setSaveState] = useState<'saving' | 'saved' | 'error'>('saved');
   const [tab, setTab] = useState<'scheme' | 'spec' | 'info'>('scheme');
   const [sel, setSelState] = useState<string[]>([]);
@@ -664,7 +669,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     live, toggleLive, sim, view, paused, setPaused, resetSim, setSpeed, toggleScn, toggleEq, setFeedOn, pl, hydro,
     house, setHouseProfile, resetHouse, toasts, toast, highlight, flashHighlight, modal, setModal: setModalState,
     catEdit, openCatalog: (itemId) => setCatEdit({ open: true, itemId }), closeCatalog: () => setCatEdit({ open: false }),
-    saveItem, importCatalog, resetCatalog, templates, customTemplates, newProject, createFromTemplate, activateProject,
+    saveItem, importCatalog, resetCatalog, favorites, toggleFavorite, templates, customTemplates, newProject, createFromTemplate, activateProject,
     renameProject, duplicateProject, deleteProject, saveAsTemplate, removeTemplate, importTemplate, exportProject, importProject,
     copySelection, pasteClipboard, duplicateSelection, deleteSelection, selectAll, addElement, connectPorts, detachElement,
     rotateSelection, toggleLayer, setSetting, remapResult,

@@ -23,6 +23,7 @@ for (const [id, name, color] of [
   ['glycol', 'Гликоль', '#8b6fd6'],
   ['fuel', 'Топливо', '#b7793f'],
   ['flue', 'Дымоход', '#9aa7b2'],
+  ['air', 'Воздух', '#9cc4e4'],
 ]) {
   if (!haveMedia.has(id)) lib.media.push({ id, name, color });
 }
@@ -157,6 +158,79 @@ const newItems = [
 ];
 const existing = new Set(lib.catalog.map((i) => i.id));
 for (const it of newItems) if (!existing.has(it.id)) lib.catalog.push(it);
+
+// 3b. Расширение каталога позициями PipeMaster 1 (tools/pm1-catalog.json)
+const pm1Path = path.join(here, 'pm1-catalog.json');
+if (fs.existsSync(pm1Path)) {
+  const pm1 = JSON.parse(fs.readFileSync(pm1Path, 'utf8'));
+  for (const c of pm1.categories || []) {
+    if (!lib.categories.some((x) => x.id === c.id)) lib.categories.push({ id: c.id, name: c.name });
+  }
+  const pm1Styles = {
+    main: { fill: 'url(#pm-steel)', stroke: '#707d85', sw: 1.2 },
+    thin: { fill: 'none', stroke: '#9fb0bf', sw: 1 },
+    dash: { fill: 'none', stroke: '#9fb0bf', sw: 1 },
+  };
+  const convShape = (s) => {
+    const st = pm1Styles[s.style] || { fill: 'none', stroke: '#9fb0bf', sw: 1 };
+    const base = { fill: s.fill != null ? s.fill : st.fill, stroke: s.stroke != null ? s.stroke : st.stroke, sw: s.sw != null ? s.sw : st.sw };
+    if (s.opacity != null) base.opacity = s.opacity;
+    if (s.rot) base.rot = s.rot;
+    switch (s.t) {
+      case 'rect': return [{ type: 'rect', x: s.x || 0, y: s.y || 0, w: s.w || 10, h: s.h || 10, rx: s.r != null ? s.r : s.rx || 0, ...base }];
+      case 'circle': { const r = s.r != null ? s.r : Math.min(s.w || 20, s.h || 20) / 2; const cx = s.cx != null ? s.cx : (s.x || 0) + r; const cy = s.cy != null ? s.cy : (s.y || 0) + r; return [{ type: 'circle', x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, ...base }]; }
+      case 'ellipse': { const rx = s.rx || 10, ry = s.ry || 6; const cx = s.cx != null ? s.cx : rx; const cy = s.cy != null ? s.cy : ry; return [{ type: 'ellipse', x: cx - rx, y: cy - ry, w: 2 * rx, h: 2 * ry, ...base }]; }
+      case 'line': {
+        if (s.x1 != null) { const x = Math.min(s.x1, s.x2), y = Math.min(s.y1, s.y2); return [{ type: 'line', x, y, w: Math.abs(s.x2 - s.x1), h: Math.abs(s.y2 - s.y1), ...base }]; }
+        const w = s.w || 0, h = s.h || 0;
+        return [{ type: 'line', x: Math.min(s.x || 0, (s.x || 0) + w), y: Math.min(s.y || 0, (s.y || 0) + h), w: Math.abs(w), h: Math.abs(h), ...base }];
+      }
+      case 'lines': {
+        const n = Math.max(1, Math.min(12, s.count || 3)); const arr = []; const step = s.step || 10; const y = Math.min(s.y1 || 0, s.y2 || s.y1 || 0);
+        for (let i = 0; i < n; i++) arr.push({ type: 'line', x: (s.x1 || 0) + i * step, y, w: 0, h: Math.abs((s.y2 || 0) - (s.y1 || 0)), ...base });
+        return arr;
+      }
+      case 'text': { const size = s.s || 8; return [{ type: 'text', x: s.x || 0, y: (s.y || 0) - size, w: 0, h: size + 1, text: s.text || '', size, fill: s.fill || '#c9d4de', stroke: 'none', sw: 0, anchor: 'middle' }]; }
+      case 'path': return [{ type: 'path', x: s.x || 0, y: s.y || 0, w: s.w || 0, h: s.h || 0, d: s.d || 'M0 0', ...base }];
+      case 'arrow': return [{ type: 'line', x: Math.min(s.x1 || 0, s.x2 || 0), y: Math.min(s.y1 || 0, s.y2 || 0), w: Math.abs((s.x2 || 0) - (s.x1 || 0)), h: Math.abs((s.y2 || 0) - (s.y1 || 0)), fill: 'none', stroke: base.stroke || '#c9d4de', sw: s.sw != null ? s.sw : 1.2 }];
+      default: return [];
+    }
+  };
+  for (const raw of pm1.items || []) {
+    if (existing.has(raw.id)) continue;
+    const w = Math.max(1, Number(raw.w) || 40), h = Math.max(1, Number(raw.h) || 40);
+    const shapes = [];
+    for (const s of raw.shapes || []) shapes.push(...convShape(s));
+    if (!shapes.length && raw.cls === 'модель') shapes.push({ type: 'rect', x: 1, y: 1, w: w - 2, h: h - 2, rx: 3, fill: 'url(#pm-steel)', stroke: '#707d85', sw: 1 });
+    const ports = (raw.ports || []).map((p) => {
+      const q = { id: String(p.id), k: p.k || 'any', x: Math.min(w, Math.max(0, Number(p.x) || 0)), y: Math.min(h, Math.max(0, Number(p.y) || 0)) };
+      if (p.opt) q.opt = true;
+      if (p.role) q.role = p.role;
+      return q;
+    });
+    const params = { ...(raw.params && typeof raw.params === 'object' ? raw.params : {}) };
+    for (const key of ['dn', 'power', 'length', 'step', 'flow', 'volume', 'dP_kPa', 'temp']) {
+      if (params[key] == null) continue;
+      if (typeof params[key] !== 'number' || !Number.isFinite(params[key]) || params[key] < 0) {
+        const m = typeof params[key] === 'string' ? params[key].match(/\d+(?:[.,]\d+)?/) : null;
+        if (m) params[key] = Number(m[0].replace(',', '.'));
+        else delete params[key];
+      }
+    }
+    if (params.outlets != null) {
+      const pairs = new Set();
+      for (const p of ports) { const m = /^o(\d+)_(s|r)$/.exec(p.id); if (m) pairs.add(m[1]); }
+      if (!Number.isInteger(params.outlets) || params.outlets < 1 || params.outlets > 12 || (raw.id !== 'hydraulic_separator_manifold_5' && pairs.size !== params.outlets)) delete params.outlets;
+    }
+    const it = {
+      id: raw.id, name: String(raw.name || raw.id), category: raw.category, cls: raw.cls || 'модель', w, h,
+      shapes, ports, roles: Array.isArray(raw.roles) ? raw.roles : [], params, note: String(raw.note || ''), hidden: false,
+    };
+    if (Array.isArray(raw.alternatives)) it.alternatives = raw.alternatives;
+    lib.catalog.push(it);
+    existing.add(it.id);
+  }
+}
 
 // 4. Кривые насосов (диапазон подбора)
 const pumpModels = [

@@ -618,3 +618,110 @@ export function Information() {
     </div>
   );
 }
+
+// ---------------- Аннотация схемы ----------------
+const ROLE_LABELS: Record<string, string> = {
+  boiler: 'Источник тепла', heatpump: 'Источник тепла', pump: 'Циркуляция', expansion: 'Расширительный бак', safety: 'Безопасность',
+  valve: 'Запорная арматура', check: 'Обратный клапан', drain: 'Слив', water: 'Подпитка', filter: 'Фильтрация', vent: 'Воздухоотвод',
+  air: 'Воздухоотвод', radiator: 'Потребитель · радиатор', loop: 'Потребитель · тёплый пол', tank: 'Бак / бойлер', separator: 'Распределение',
+  manifold: 'Распределение', mixer: 'Смешение', gauge: 'КИП', reducer: 'Редуктор', tee: 'Фитинг', plug: 'Заглушка',
+};
+function roleLabel(def?: any) {
+  for (const r of def?.roles || []) if (ROLE_LABELS[r]) return ROLE_LABELS[r];
+  return def?.category || 'Оборудование';
+}
+
+export function AnnotationPanel() {
+  const app = useApp();
+  const close = () => app.setModal(null);
+  const { doc, dict, routes } = app;
+  const equipment = useMemo(() => doc.elements.map((el, i) => {
+    const def = dict[el.type];
+    return {
+      n: i + 1, id: el.id, label: el.label, type: el.type, name: def?.name || el.type, purpose: roleLabel(def),
+      zone: el.zone || app.pl.zones[el.id] || 0, room: app.house.rooms.find((r) => r.id === el.roomId)?.name || '',
+      x: Math.round(el.x), y: Math.round(el.y),
+    };
+  }), [doc, dict, app.pl, app.house]);
+  const pipes = useMemo(() => {
+    const map = new Map<string, { material: string; dn: number; count: number; length: number; manual: number }>();
+    for (const r of routes) {
+      const key = `${r.l.material}|${r.l.dn}`;
+      const cur = map.get(key) || { material: r.l.material, dn: r.l.dn, count: 0, length: 0, manual: 0 };
+      const len = r.l.lengthM && r.l.lengthM > 0 ? r.l.lengthM : r.length;
+      cur.count++;
+      cur.length += len;
+      if (r.l.lengthM && r.l.lengthM > 0) cur.manual++;
+      map.set(key, cur);
+    }
+    return [...map.values()].map((p) => ({ ...p, length: Math.round(p.length * 10) / 10 })).sort((a, b) => a.material.localeCompare(b.material, 'ru') || a.dn - b.dn);
+  }, [routes]);
+  const pipeRows = useMemo(() => routes.map((r, i) => {
+    const a = doc.elements.find((e) => e.id === r.l.a.el), b = doc.elements.find((e) => e.id === r.l.b.el);
+    const manual = !!(r.l.lengthM && r.l.lengthM > 0);
+    return { n: i + 1, from: a?.label || r.l.a.el, to: b?.label || r.l.b.el, dn: r.l.dn, material: r.l.material, medium: app.mediaName(r.k), length: Math.round((manual ? r.l.lengthM : r.length) * 100) / 100, manual, zone: r.zone || 0 };
+  }), [routes, doc, app]);
+  const selectedEl = app.sel.length ? doc.elements.find((e) => e.id === app.sel[0]) : null;
+  const selectedLink = app.linkSel ? doc.links.find((l) => l.id === app.linkSel) : null;
+  const selectedText = selectedEl
+    ? `${selectedEl.label} — ${dict[selectedEl.type]?.name || selectedEl.type}; назначение: ${roleLabel(dict[selectedEl.type])}; зона ${selectedEl.zone || app.pl.zones[selectedEl.id] || 0}; координаты (${Math.round(selectedEl.x)}; ${Math.round(selectedEl.y)})`
+    : selectedLink
+      ? `Труба ${doc.elements.find((e) => e.id === selectedLink.a.el)?.label || selectedLink.a.el}:${selectedLink.a.port} → ${doc.elements.find((e) => e.id === selectedLink.b.el)?.label || selectedLink.b.el}:${selectedLink.b.port}; Ду${selectedLink.dn} ${selectedLink.material}; длина ${fmt(selectedLink.lengthM && selectedLink.lengthM > 0 ? selectedLink.lengthM : (routes.find((r) => r.l.id === selectedLink.id)?.length || 0), 1)} м`
+      : 'Ничего не выбрано — выберите элемент или трубу на схеме.';
+
+  const csvRows = () => [
+    ['Раздел', '№', 'Позиция / от', 'Тип / к', 'Назначение / среда', 'Кол-во / Ду', 'Длина, м', 'Примечание'],
+    ...equipment.map((e) => ['Оборудование', e.n, e.label, e.name, e.purpose, '1', '', `зона ${e.zone}, (${e.x}; ${e.y})${e.room ? ', ' + e.room : ''}`]),
+    ...pipes.map((p) => ['Трубы (сводно)', '', p.material, '', '', `${p.dn} / ${p.count} уч.`, p.length, p.manual ? `ручная длина у ${p.manual}` : '']),
+    ...pipeRows.map((p) => ['Трубы (участки)', p.n, `${p.from} → ${p.to}`, p.medium, '', `Ду${p.dn} ${p.material}`, p.length, p.manual ? 'ручная длина' : 'по трассе']),
+  ];
+  const exportJson = () => download('pm2-annotation.json', JSON.stringify({ project: app.project.name, equipment, pipes, pipeRows, selected: selectedText, disclaimer: DISCLAIMER }, null, 2));
+  const exportTxt = () => {
+    const lines = [`Аннотация схемы — ${app.project.name}`, '', 'ОБОРУДОВАНИЕ:'];
+    for (const e of equipment) lines.push(`${e.n}. ${e.label} — ${e.name}; назначение: ${e.purpose}; зона ${e.zone}; (${e.x}; ${e.y})`);
+    lines.push('', 'ТРУБЫ (сводно):');
+    for (const p of pipes) lines.push(`Ду${p.dn} ${p.material}: ${p.count} уч., ${fmt(p.length, 1)} м`);
+    lines.push('', 'ТРУБЫ (участки):');
+    for (const p of pipeRows) lines.push(`${p.n}. ${p.from} → ${p.to}: ${p.medium}, Ду${p.dn} ${p.material}, ${fmt(p.length, 2)} м${p.manual ? ' (ручная длина)' : ''}`);
+    lines.push('', 'ВЫБРАННЫЙ ЭЛЕМЕНТ:', selectedText, '', DISCLAIMER);
+    download('pm2-annotation.txt', lines.join('\r\n'), 'text/plain');
+  };
+  const printAnn = () => {
+    const eq = equipment.map((e) => `<tr><td>${e.n}</td><td>${e.label}</td><td>${e.name}</td><td>${e.purpose}</td><td>${e.zone}</td></tr>`).join('');
+    const pi = pipes.map((p) => `<tr><td>${p.material}</td><td>${p.dn}</td><td>${p.count}</td><td>${fmt(p.length, 1)}</td></tr>`).join('');
+    printHtml('PipeMaster 2 — Аннотация схемы', `<h1>Аннотация схемы — ${app.project.name}</h1><p>${selectedText}</p><h2>Оборудование (${equipment.length})</h2><table><thead><tr><th>№</th><th>Позиция</th><th>Тип</th><th>Назначение</th><th>Зона</th></tr></thead><tbody>${eq}</tbody></table><h2>Трубы</h2><table><thead><tr><th>Материал</th><th>Ду</th><th>Участков</th><th>Длина, м</th></tr></thead><tbody>${pi}</tbody></table>`);
+  };
+
+  return (
+    <Modal title="Аннотация схемы" onClose={close} wide
+      footer={<>
+        <button className="btn sm" onClick={() => exportCsv('pm2-annotation.csv', csvRows())}><Download size={13} /> CSV</button>
+        <button className="btn sm" onClick={exportJson}><Download size={13} /> JSON</button>
+        <button className="btn sm" onClick={exportTxt}><Download size={13} /> TXT</button>
+        <button className="btn sm" onClick={printAnn}><Printer size={13} /> Печать</button>
+      </>}>
+      <div className="card" style={{ marginBottom: 10 }}><b>Выбранный элемент:</b> {selectedText}</div>
+      <div className="section-title">Оборудование ({equipment.length})</div>
+      <div style={{ maxHeight: 260, overflowY: 'auto', marginBottom: 12 }}>
+        <table className="table">
+          <thead><tr><th>№</th><th>Позиция</th><th>Тип</th><th>Назначение</th><th>Зона</th><th>(x; y)</th></tr></thead>
+          <tbody>
+            {equipment.map((e) => (
+              <tr key={e.id}><td>{e.n}</td><td>{e.label}</td><td>{e.name}</td><td>{e.purpose}</td><td>{e.zone || '—'}</td><td className="mono">{e.x}; {e.y}</td></tr>
+            ))}
+            {!equipment.length && <tr><td colSpan={6} className="muted">Схема пуста</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="section-title">Трубы — сводно ({pipes.length} групп, {pipeRows.length} участков)</div>
+      <table className="table" style={{ marginBottom: 8 }}>
+        <thead><tr><th>Материал</th><th>Ду</th><th>Участков</th><th>Длина, м</th><th>Ручная длина</th></tr></thead>
+        <tbody>
+          {pipes.map((p) => <tr key={p.material + p.dn}><td>{p.material}</td><td>{p.dn}</td><td>{p.count}</td><td>{fmt(p.length, 1)}</td><td>{p.manual ? `у ${p.manual} уч.` : '—'}</td></tr>)}
+          {!pipes.length && <tr><td colSpan={5} className="muted">Труб нет</td></tr>}
+        </tbody>
+      </table>
+      <div className="muted small">Экспорт аннотации: CSV/JSON/TXT — оборудование (позиция, тип, назначение, зона, координаты), трубы (сводно по материалу и Ду с учётом ручной длины, и по участкам), выбранный элемент. Данные соответствуют текущему состоянию схемы.</div>
+    </Modal>
+  );
+}
