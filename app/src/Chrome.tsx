@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   ChevronDown, Undo2, Redo2, Save, Sun, Moon, HelpCircle, Play, Pause, RotateCcw,
   Plus, Download, Upload, Image as ImageIcon, FileText, Settings as SettingsIcon, ShieldCheck,
-  Waves, House, Eye, EyeOff, Grid3x3, Pencil, Activity, BookOpen, Layers, Printer, ListChecks,
+  Waves, House, Eye, EyeOff, Grid3x3, Pencil, Activity, BookOpen, Layers, Printer, ListChecks, Lock, Unlock,
 } from 'lucide-react';
 import { useApp } from './state';
 import { Artwork, Defs, Logo } from './ui';
@@ -194,11 +194,19 @@ export function Chrome() {
         <span className="sb">Масштаб: {Math.round(app.cam.zoom * 100)}%</span>
         <span className="sb">Выбрано: {sel.length || (linkSel ? 1 : 0)}</span>
         <span className="sb">История: {app.histLen}/250</span>
-        {cfg.layers.filter((l) => ['parts', 'pipes', 'ports', 'labels', 'grid'].includes(l.id)).map((l) => {
+        {cfg.layers.filter((l) => ['parts', 'pipes', 'ports', 'labels', 'notes', 'grid'].includes(l.id)).map((l) => {
           const visible = !doc.settings.hidden.includes(l.id);
           return (
             <button key={l.id} className={'sb' + (visible ? ' sb-active' : '')} onClick={() => app.toggleLayer(l.id)} title={`Слой «${LAYER_NAMES[l.id] || l.name || l.id}»: ${visible ? 'видим' : 'скрыт'}`}>
               {visible ? <Eye size={13} /> : <EyeOff size={13} />} {LAYER_NAMES[l.id] || l.name || l.id}
+            </button>
+          );
+        })}
+        {cfg.layers.filter((l) => ['parts', 'pipes', 'ports', 'labels', 'notes', 'grid'].includes(l.id)).map((l) => {
+          const locked = (doc.settings.locked || []).includes(l.id);
+          return (
+            <button key={'lock-' + l.id} className={'sb' + (locked ? ' sb-active' : '')} onClick={() => app.toggleLock(l.id)} title={`Блокировка слоя «${LAYER_NAMES[l.id] || l.name || l.id}»: ${locked ? 'включена' : 'выключена'}`} style={{ color: locked ? 'var(--red, #ef6b5f)' : undefined }}>
+              {locked ? <Lock size={12} /> : <Unlock size={12} />} {LAYER_NAMES[l.id] || l.name || l.id}
             </button>
           );
         })}

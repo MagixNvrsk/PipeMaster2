@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { X, Plus, Trash2, Copy, ChevronLeft, ChevronRight, Check, AlertTriangle, Pencil, Download, Upload, RotateCcw } from 'lucide-react';
 import { useApp } from './state';
-import { Artwork, Preview } from './ui';
+import { Preview, ShapeView } from './ui';
 import { download, openJson, validateItem } from './model';
 import type { Item, Port, Shape } from './types';
 
@@ -42,9 +42,92 @@ function portValid(item: Item, p: Port) {
   return Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0 && p.y >= 0 && p.x <= item.w && p.y <= item.h;
 }
 
-function EditPreview({ item, selPort, onSelectPort, onMovePort, mediaColor, mediaName }: { item: Item; selPort: string | null; onSelectPort: (id: string) => void; onMovePort: (id: string, x: number, y: number) => void; mediaColor: (k: string) => string; mediaName: (k: string) => string }) {
+type ShapeHandle = 'nw' | 'ne' | 'sw' | 'se';
+type ShapeDrag =
+  | { kind: 'port'; id: string }
+  | { kind: 'move'; idx: number; start: { x: number; y: number }; orig: Shape }
+  | { kind: 'resize'; idx: number; handle: ShapeHandle; orig: Shape }
+  | { kind: 'line'; idx: number; end: 0 | 1; orig: Shape };
+
+const shapeCenter = (s: Shape) => ({ x: s.x + s.w / 2, y: s.y + s.h / 2 });
+const rotPt = (p: { x: number; y: number }, c: { x: number; y: number }, deg: number) => {
+  if (!deg) return { x: p.x, y: p.y };
+  const a = (deg * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a);
+  const dx = p.x - c.x, dy = p.y - c.y;
+  return { x: c.x + dx * cs - dy * sn, y: c.y + dx * sn + dy * cs };
+};
+const rotVec = (v: { x: number; y: number }, deg: number) => {
+  if (!deg) return v;
+  const a = (deg * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a);
+  return { x: v.x * cs - v.y * sn, y: v.x * sn + v.y * cs };
+};
+const snapVal = (v: number, altKey: boolean) => {
+  const step = altKey ? 0.1 : 0.5;
+  return Math.round(v / step) * step;
+};
+// Изменение размера за уголок: противоположный уголок остаётся на месте в мировых координатах (с учётом поворота).
+const resizeShape = (orig: Shape, handle: ShapeHandle, pt: { x: number; y: number }, altKey: boolean): Partial<Shape> => {
+  const rot = orig.rot || 0;
+  const c0 = shapeCenter(orig);
+  const pLocal = rotPt(pt, c0, -rot);
+  const left = orig.x, top = orig.y, right = orig.x + orig.w, bottom = orig.y + orig.h;
+  let l = left, t = top, r = right, b = bottom;
+  if (handle === 'nw') { l = Math.min(pLocal.x, right - 2); t = Math.min(pLocal.y, bottom - 2); }
+  else if (handle === 'ne') { r = Math.max(pLocal.x, left + 2); t = Math.min(pLocal.y, bottom - 2); }
+  else if (handle === 'sw') { l = Math.min(pLocal.x, right - 2); b = Math.max(pLocal.y, top + 2); }
+  else { r = Math.max(pLocal.x, left + 2); b = Math.max(pLocal.y, top + 2); }
+  const w = r - l, h = b - t;
+  const fixedLocal = {
+    x: handle === 'nw' || handle === 'sw' ? right : left,
+    y: handle === 'nw' || handle === 'ne' ? bottom : top,
+  };
+  const fixedWorld = rotPt(fixedLocal, c0, rot);
+  const ncLocal = { x: (l + r) / 2, y: (t + b) / 2 };
+  const rv = rotVec({ x: fixedLocal.x - ncLocal.x, y: fixedLocal.y - ncLocal.y }, rot);
+  const newCenter = { x: fixedWorld.x - rv.x, y: fixedWorld.y - rv.y };
+  return {
+    x: snapVal(newCenter.x - w / 2, altKey),
+    y: snapVal(newCenter.y - h / 2, altKey),
+    w: Math.max(2, snapVal(w, altKey)),
+    h: Math.max(2, snapVal(h, altKey)),
+  };
+};
+// Перетаскивание конца линии: второй конец остаётся на месте в мировых координатах.
+const dragLineEnd = (orig: Shape, end: 0 | 1, pt: { x: number; y: number }, altKey: boolean): Partial<Shape> => {
+  const rot = orig.rot || 0;
+  const c0 = shapeCenter(orig);
+  const p = rotPt(pt, c0, -rot);
+  const A = { x: orig.x, y: orig.y };
+  const B = { x: orig.x + orig.w, y: orig.y + orig.h };
+  const fixed = end === 0 ? { x: B.x, y: B.y } : { x: A.x, y: A.y };
+  if (end === 0) { A.x = p.x; A.y = p.y; } else { B.x = p.x; B.y = p.y; }
+  const w = B.x - A.x, h = B.y - A.y;
+  const fixedWorld = rotPt(fixed, c0, rot);
+  const ncLocal = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+  const rv = rotVec({ x: fixed.x - ncLocal.x, y: fixed.y - ncLocal.y }, rot);
+  const newCenter = { x: fixedWorld.x - rv.x, y: fixedWorld.y - rv.y };
+  return {
+    x: snapVal(newCenter.x - w / 2, altKey),
+    y: snapVal(newCenter.y - h / 2, altKey),
+    w: snapVal(w, altKey),
+    h: snapVal(h, altKey),
+  };
+};
+
+function EditPreview({ item, selPort, selShape, editable, onSelectPort, onSelectShape, onMovePort, onChangeShape, mediaColor, mediaName }: {
+  item: Item;
+  selPort: string | null;
+  selShape: number | null;
+  editable: boolean;
+  onSelectPort: (id: string) => void;
+  onSelectShape: (idx: number | null) => void;
+  onMovePort: (id: string, x: number, y: number) => void;
+  onChangeShape: (idx: number, patch: Partial<Shape>) => void;
+  mediaColor: (k: string) => string;
+  mediaName: (k: string) => string;
+}) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const dragRef = useRef<string | null>(null);
+  const dragRef = useRef<ShapeDrag | null>(null);
   const pad = 26;
   const vbW = item.w + pad * 2, vbH = item.h + pad * 2;
   const toLocal = (e: React.PointerEvent) => {
@@ -63,7 +146,26 @@ function EditPreview({ item, selPort, onSelectPort, onMovePort, mediaColor, medi
     if (Math.abs(sy - item.h) < th) sy = item.h;
     return { x: Math.round(sx * 10) / 10, y: Math.round(sy * 10) / 10 };
   };
+  const capture = (e: React.PointerEvent) => {
+    try { svgRef.current?.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+  };
+  const beginShape = (e: React.PointerEvent, idx: number, s: Shape) => {
+    if (!editable) return;
+    e.stopPropagation();
+    onSelectShape(idx);
+    dragRef.current = { kind: 'move', idx, start: toLocal(e), orig: { ...s } };
+    capture(e);
+  };
+  const beginHandle = (e: React.PointerEvent, st: ShapeDrag) => {
+    if (!editable) return;
+    e.stopPropagation();
+    dragRef.current = st;
+    capture(e);
+  };
   const baseR = Math.max(3.5, Math.min(9, Math.min(item.w, item.h) * 0.035));
+  const handleR = Math.max(3.5, Math.min(7, Math.min(item.w, item.h) * 0.028));
+  const sel = editable && selShape != null ? item.shapes[selShape] : null;
+  const selC = sel ? shapeCenter(sel) : null;
   return (
     <svg
       ref={svgRef}
@@ -71,16 +173,79 @@ function EditPreview({ item, selPort, onSelectPort, onMovePort, mediaColor, medi
       preserveAspectRatio="xMidYMid meet"
       style={{ width: '100%', height: '100%', touchAction: 'none', userSelect: 'none' }}
       onPointerMove={(e) => {
-        if (!dragRef.current) return;
+        const d = dragRef.current;
+        if (!d) return;
         const pt = toLocal(e);
-        const snapped = e.altKey ? { x: Math.round(pt.x * 10) / 10, y: Math.round(pt.y * 10) / 10 } : snapEdge(pt.x, pt.y);
-        onMovePort(dragRef.current, snapped.x, snapped.y);
+        if (d.kind === 'port') {
+          const snapped = e.altKey ? { x: Math.round(pt.x * 10) / 10, y: Math.round(pt.y * 10) / 10 } : snapEdge(pt.x, pt.y);
+          onMovePort(d.id, snapped.x, snapped.y);
+        } else if (d.kind === 'move') {
+          let dx = pt.x - d.start.x, dy = pt.y - d.start.y;
+          if (e.shiftKey) { if (Math.abs(dx) >= Math.abs(dy)) dy = 0; else dx = 0; }
+          onChangeShape(d.idx, { x: snapVal(d.orig.x + dx, e.altKey), y: snapVal(d.orig.y + dy, e.altKey) });
+        } else if (d.kind === 'resize') {
+          onChangeShape(d.idx, resizeShape(d.orig, d.handle, pt, e.altKey));
+        } else if (d.kind === 'line') {
+          onChangeShape(d.idx, dragLineEnd(d.orig, d.end, pt, e.altKey));
+        }
       }}
       onPointerUp={() => { dragRef.current = null; }}
       onPointerCancel={() => { dragRef.current = null; }}
     >
-      <rect x={0} y={0} width={item.w} height={item.h} fill="var(--card, #252f3b)" stroke="var(--line, #35414e)" strokeWidth={1} strokeDasharray="4 3" rx={3} />
-      <Artwork item={item} />
+      <rect x={0} y={0} width={item.w} height={item.h} fill="var(--card, #252f3b)" stroke="var(--line, #35414e)" strokeWidth={1} strokeDasharray="4 3" rx={3} onPointerDown={() => { if (editable) onSelectShape(null); }} />
+      {item.shapes.map((s, i) => (
+        <g key={'sh' + i} onPointerDown={(e) => beginShape(e, i, s)} style={{ cursor: editable ? 'move' : 'default' }}>
+          {editable && s.type === 'line' && (
+            <line
+              x1={s.x} y1={s.y} x2={s.x + s.w} y2={s.y + s.h}
+              stroke="transparent" strokeWidth={Math.max(10, (s.sw || 1) + 8)}
+              transform={s.rot ? `rotate(${s.rot} ${s.x + s.w / 2} ${s.y + s.h / 2})` : undefined}
+            />
+          )}
+          <ShapeView s={s} />
+        </g>
+      ))}
+      {sel && selC && (() => {
+        const rot = sel.rot || 0;
+        if (sel.type === 'line') {
+          const p0 = rotPt({ x: sel.x, y: sel.y }, selC, rot);
+          const p1 = rotPt({ x: sel.x + sel.w, y: sel.y + sel.h }, selC, rot);
+          return (
+            <g>
+              <line x1={p0.x} y1={p0.y} x2={p1.x} y2={p1.y} stroke="var(--accent, #75d78c)" strokeDasharray="4 3" strokeWidth={1} pointerEvents="none" />
+              {[p0, p1].map((p, k) => (
+                <circle key={'lh' + k} cx={p.x} cy={p.y} r={handleR} fill="#fff" stroke="var(--accent, #75d78c)" strokeWidth={1.6} style={{ cursor: 'grab' }}
+                  onPointerDown={(e) => beginHandle(e, { kind: 'line', idx: selShape!, end: k as 0 | 1, orig: { ...sel } })} />
+              ))}
+            </g>
+          );
+        }
+        const canResize = sel.type === 'rect' || sel.type === 'circle' || sel.type === 'ellipse';
+        const corners: { h: ShapeHandle; x: number; y: number }[] = [
+          { h: 'nw', x: sel.x, y: sel.y }, { h: 'ne', x: sel.x + sel.w, y: sel.y },
+          { h: 'sw', x: sel.x, y: sel.y + sel.h }, { h: 'se', x: sel.x + sel.w, y: sel.y + sel.h },
+        ];
+        return (
+          <g>
+            <rect
+              x={sel.x} y={sel.y} width={Math.max(0, sel.w)} height={Math.max(0, sel.h)} fill="none"
+              stroke="var(--accent, #75d78c)" strokeDasharray="4 3" strokeWidth={1} pointerEvents="none"
+              transform={rot ? `rotate(${rot} ${selC.x} ${selC.y})` : undefined}
+            />
+            {canResize && corners.map((k) => {
+              const p = rotPt(k, selC, rot);
+              return (
+                <rect
+                  key={k.h} x={p.x - handleR} y={p.y - handleR} width={handleR * 2} height={handleR * 2} rx={1.5}
+                  fill="#fff" stroke="var(--accent, #75d78c)" strokeWidth={1.4}
+                  style={{ cursor: k.h === 'nw' || k.h === 'se' ? 'nwse-resize' : 'nesw-resize' }}
+                  onPointerDown={(e) => beginHandle(e, { kind: 'resize', idx: selShape!, handle: k.h, orig: { ...sel } })}
+                />
+              );
+            })}
+          </g>
+        );
+      })()}
       {item.ports.map((p) => {
         const valid = portValid(item, p);
         const selected = selPort === p.id;
@@ -99,7 +264,7 @@ function EditPreview({ item, selPort, onSelectPort, onMovePort, mediaColor, medi
               onPointerDown={(e) => {
                 e.stopPropagation();
                 onSelectPort(p.id);
-                dragRef.current = p.id;
+                dragRef.current = { kind: 'port', id: p.id };
                 try { svgRef.current?.setPointerCapture(e.pointerId); } catch { /* ignore */ }
               }}
             >
@@ -437,14 +602,18 @@ export function CatalogEditor() {
                 <EditPreview
                   item={draft}
                   selPort={tab === 'ports' ? selPort : null}
+                  selShape={tab === 'ports' ? null : selShape}
+                  editable={tab !== 'ports'}
                   onSelectPort={(id) => { setSelPort(id); setTab('ports'); }}
+                  onSelectShape={(i) => setSelShape(i)}
                   onMovePort={(id, x, y) => setPort(id, { x, y })}
+                  onChangeShape={(idx, patch) => setShape(idx, patch)}
                   mediaColor={mediaColor}
                   mediaName={mediaName}
                 />
                 {tab === 'preview' && (
                   <div style={{ position: 'absolute', left: 10, top: 8 }} className="muted small">
-                    Живое превью 1× · {draft.w}×{draft.h} · {draft.shapes.length} фигур · {draft.ports.length} портов{invalidPorts.length ? ` · портов вне корпуса: ${invalidPorts.length}` : ''}
+                    Живое превью 1× · {draft.w}×{draft.h} · {draft.shapes.length} фигур · {draft.ports.length} портов{invalidPorts.length ? ` · портов вне корпуса: ${invalidPorts.length}` : ''} · тяните фигуру, за уголки — размер (Alt — точнее, Shift — по оси)
                   </div>
                 )}
               </div>

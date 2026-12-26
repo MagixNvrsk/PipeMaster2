@@ -121,7 +121,11 @@ function ElementInspector() {
   if (!el) return null;
   const def = getDef(el, dict);
   if (!def) return <div className="inspector-inner muted">Модель не найдена: {el.type}</div>;
-  const patch = (p: Partial<Part>) => app.commit((d) => ({ ...d, elements: d.elements.map((e) => (e.id === el.id ? { ...e, ...p } : e)) }));
+  const lockedParts = doc.settings.locked.includes('parts');
+  const patch = (p: Partial<Part>) => {
+    if (lockedParts) { app.toast('Слой «Оборудование» заблокирован — снимите замок в статус-баре', 'warn'); return; }
+    app.commit((d) => ({ ...d, elements: d.elements.map((e) => (e.id === el.id ? { ...e, ...p } : e)) }));
+  };
   const group = groupMembers(doc, el.id);
   const jointsCount = doc.joints.filter((j) => j.a.el === el.id || j.b.el === el.id).length;
   const roles: string[] = def.roles || [];
@@ -130,6 +134,7 @@ function ElementInspector() {
 
   return (
     <div className="inspector-inner">
+      {lockedParts && <div className="trip-box" style={{ marginBottom: 8 }}>Слой «Оборудование» заблокирован — снимите замок в статус-баре.</div>}
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 10 }}>
         <Preview item={def} width={56} height={60} mediaColor={app.mediaColor} />
         <div style={{ minWidth: 0 }}>
@@ -260,12 +265,17 @@ function LinkInspector() {
   const link = app.doc.links.find((l) => l.id === app.linkSel);
   if (!link) return null;
   const route = app.routes.find((r) => r.l.id === link.id);
-  const patch = (p: Partial<Link>) => app.commit((d) => ({ ...d, links: d.links.map((l) => (l.id === link.id ? { ...l, ...p } : l)) }));
+  const lockedLink = app.doc.settings.locked.includes('pipes');
+  const patch = (p: Partial<Link>) => {
+    if (lockedLink) { app.toast('Слой «Трубы» заблокирован — снимите замок в статус-баре', 'warn'); return; }
+    app.commit((d) => ({ ...d, links: d.links.map((l) => (l.id === link.id ? { ...l, ...p } : l)) }));
+  };
   const a = app.doc.elements.find((e) => e.id === link.a.el);
   const b = app.doc.elements.find((e) => e.id === link.b.el);
   const len = route ? route.length : 0;
   return (
     <div className="inspector-inner">
+      {lockedLink && <div className="trip-box" style={{ marginBottom: 8 }}>Слой «Трубы» заблокирован — снимите замок в статус-баре.</div>}
       <div className="section-title">Труба</div>
       <div className="card" style={{ marginBottom: 10 }}>
         <div style={{ fontWeight: 600 }}>{a?.label || link.a.el} → {b?.label || link.b.el}</div>

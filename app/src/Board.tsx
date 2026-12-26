@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MousePointer2, Hand, Plus, Minus, Maximize, Pipette } from 'lucide-react';
+import { MousePointer2, Hand, Plus, Minus, Maximize, Pipette, FileText } from 'lucide-react';
 import { useApp, parsePortKey, portKey } from './state';
 import { clamp, fmt, getDef, uid } from './model';
 import { createJoint, describePair, elementRect, findPortSnap, groupMembers, jointGroup, joinClose, type SnapResult } from './routing';
@@ -54,7 +54,7 @@ function snapToGrid(doc: Schema, origin: Pt, delta: Pt, primaryOrigin: Pt, prima
 
 export function Board() {
   const app = useApp();
-  const { doc, dict, cam, setCam, sel, setSel, linkSel, setLinkSel, live, ports, occupied, issueMap, highlight, tool, setTool, portFrom, setPortFrom, hoverEl, setHoverEl, commit, toast, connectPorts, openCatalog, fitView, detachElement, duplicateSelection, copySelection, pasteClipboard, selectAll, toggleEq, view, sim, pl, route } = app as any;
+  const { doc, dict, cam, setCam, sel, setSel, linkSel, setLinkSel, live, ports, occupied, issueMap, highlight, tool, setTool, portFrom, setPortFrom, hoverEl, setHoverEl, commit, toast, connectPorts, openCatalog, fitView, detachElement, duplicateSelection, copySelection, pasteClipboard, selectAll, toggleEq, view, sim, paused, pl, route } = app as any;
   const routes = app.routes;
   const svgRef = useRef<SVGSVGElement>(null);
   const [drag, setDrag] = useState<DragState | null>(null);
@@ -139,6 +139,16 @@ export function Board() {
     if (e.button === 2) return;
     const s = localPt(e);
     const w = toWorld(s);
+    if (tool === 'note' && !live && e.button === 0) {
+      if (doc.settings.locked.includes('notes')) { toast('Слой «Заметки» заблокирован', 'warn'); return; }
+      const t = window.prompt('Текст заметки:', 'Заметка');
+      if (t && t.trim()) {
+        commit((d: Schema) => ({ ...d, notes: [...(d.notes || []), { id: uid(), x: Math.round(w.x), y: Math.round(w.y), text: t.trim() }] }));
+        toast('Заметка добавлена');
+      }
+      setTool('select');
+      return;
+    }
     if (e.button === 1 || spaceRef.current || tool === 'pan' || (tool === 'select' && e.altKey && false)) {
       try { (e.currentTarget as Element).setPointerCapture(e.pointerId); } catch { /* ignore */ }
       setDragBoth({ mode: 'pan', startScreen: s, startWorld: w, startCam: cam });
@@ -160,6 +170,7 @@ export function Board() {
       setDragBoth({ mode: 'live', startScreen: s, startWorld: w, partId: el.id, startCam: cam });
       return;
     }
+    if (doc.settings.locked.includes('parts')) { toast('Слой «Оборудование» заблокирован — снимите замок в статус-баре', 'warn'); return; }
     if (portFrom) { setPortFrom(null); setTool('select'); }
     let ids: string[];
     if (e.shiftKey) {
@@ -184,6 +195,7 @@ export function Board() {
     e.stopPropagation();
     e.preventDefault();
     if (live) return;
+    if (doc.settings.locked.includes('parts') || doc.settings.locked.includes('ports')) { toast('Слой «Оборудование» или «Порты» заблокирован', 'warn'); return; }
     if (occupied.has(key)) { toast('Порт уже занят', 'warn'); return; }
     if (!portFrom) { setPortFrom(key); setTool('pipe'); return; }
     if (portFrom === key) { setPortFrom(null); setTool('select'); return; }
@@ -196,6 +208,7 @@ export function Board() {
   const onLinkDown = (e: React.PointerEvent, linkId: string) => {
     e.stopPropagation();
     if (live) return;
+    if (doc.settings.locked.includes('pipes')) { toast('Слой «Трубы» заблокирован — снимите замок в статус-баре', 'warn'); return; }
     if (portFrom) { setPortFrom(null); setTool('select'); return; }
     setSel([]);
     setLinkSel(linkId);
@@ -317,18 +330,6 @@ export function Board() {
 
   const dragOffset = (id: string): Pt => (drag?.mode === 'move' && drag.ids?.includes(id) ? drag.delta || { x: 0, y: 0 } : { x: 0, y: 0 });
 
-  const routeColor = (r: (typeof routes)[number]) => {
-    if (r.failed) return 'var(--red, #ef6b5f)';
-    if (live) {
-      if (r.k === 'supply') return tempColor(sim.supply);
-      if (r.k === 'return') return tempColor(sim.ret);
-      if (r.k === 'hot') return tempColor(sim.dhw);
-      if (r.k === 'gas') return '#ffcc57';
-      if (r.k === 'cold') return '#48bdd7';
-    }
-    return mediaColor(r.k) || '#7d8fa0';
-  };
-
   const bounds = useMemo(() => {
     let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
     for (const el of doc.elements) {
@@ -343,7 +344,9 @@ export function Board() {
 
   const hint = portFrom
     ? 'Кликните по второму порту (Esc — отмена)'
-    : tool === 'pipe'
+    : tool === 'note'
+      ? 'Кликните по полю схемы — добавьте текст заметки'
+      : tool === 'pipe'
       ? 'Кликните по порту, затем по второму'
       : live
         ? 'Живой режим: клик по котлу / насосу / крану переключает состояние'
@@ -388,6 +391,7 @@ export function Board() {
         <button className="icon-btn" title="Отдалить" aria-label="Отдалить" onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom / 1.2, 0.15, 4) }))}><Minus size={16} /></button>
         <button className="icon-btn" title="Вписать схему (F)" aria-label="Вписать" onClick={fitView}><Maximize size={16} /></button>
         <button className={'icon-btn' + (tool === 'pipe' ? ' active' : '')} title="Труба: клик по порту, затем по второму" aria-label="Соединить порты" onClick={() => { setTool('pipe'); setPortFrom(null); }}><Pipette size={16} /></button>
+        <button className={'icon-btn' + (tool === 'note' ? ' active' : '')} title="Заметка: клик по полю схемы — добавить текст" aria-label="Заметка" onClick={() => { setTool('note'); setPortFrom(null); }}><FileText size={16} /></button>
       </div>
 
       <svg
@@ -414,32 +418,82 @@ export function Board() {
         <g transform={`translate(${cam.tx} ${cam.ty}) scale(${zoom})`}>
           {!doc.settings.hidden.includes('grid') && <rect x={-4000} y={-4000} width={12000} height={9000} fill="url(#pm-grid)" pointerEvents="none" />}
 
-          {/* Трубы */}
+          {/* Заметки (слой notes): двойной клик — редактировать, правый клик — удалить */}
+          {!doc.settings.hidden.includes('notes') && (doc.notes || []).map((n) => (
+            <g
+              key={n.id}
+              data-note={n.id}
+              style={{ cursor: live ? 'default' : 'pointer' }}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                if (live) return;
+                if (doc.settings.locked.includes('notes')) { toast('Слой «Заметки» заблокирован', 'warn'); return; }
+                const t = window.prompt('Текст заметки:', n.text);
+                if (t != null && t.trim()) commit((d) => ({ ...d, notes: (d.notes || []).map((x) => (x.id === n.id ? { ...x, text: t.trim() } : x)) }));
+              }}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (live) return;
+                if (doc.settings.locked.includes('notes')) { toast('Слой «Заметки» заблокирован', 'warn'); return; }
+                if (window.confirm('Удалить заметку?')) commit((d) => ({ ...d, notes: (d.notes || []).filter((x) => x.id !== n.id) }));
+              }}
+            >
+              <rect x={n.x} y={n.y} width={Math.max(90, Math.min(280, n.text.length * 6.2 + 16))} height={Math.max(24, 22 + Math.floor(n.text.length / 34) * 13)} rx={4 / zoom} fill="#f2d36b22" stroke="#e7c04a" strokeWidth={1.2 / zoom} strokeDasharray={`${4 / zoom} ${3 / zoom}`} />
+              <text x={n.x + 8 / zoom} y={n.y + 15 / zoom} fontSize={11 / zoom} fill="var(--text, #e8edf2)" fontFamily="Inter, sans-serif" pointerEvents="none">{n.text.slice(0, 140)}</text>
+            </g>
+          ))}
+
+          {/* Трубы: визуал прототипа — ширина по Ду, тёмный контур, цветная линия, блик, поток .stream */}
           {!doc.settings.hidden.includes('pipes') && (
             <g>
               {routes.map((r) => {
-                const active = !live || (view.factors[Math.max(0, (r.zone || 1) - 1)] ?? 1) > 0;
+                const zone = r.zone || 1;
+                const zi = Math.max(0, zone - 1);
+                const Z = r.l.dn > 20 ? 7 : r.l.dn < 20 ? 4.6 : 5.7;
+                const m = live
+                  ? view.blackout ? 0
+                    : r.k === 'gas' ? (view.gas > 0 ? 1 : 0)
+                    : r.k === 'cold' || r.k === 'hot' ? ((sim.feed || view.draw) && view.inletOpen ? 1 : 0)
+                    : zone === 4 ? (view.tankOpen && view.flow ? 1 : 0)
+                    : zone ? (view.factors[zi] || 0)
+                    : (view.flow ? 1 : 0)
+                  : 1;
+                const active = !!m;
                 const selected = linkSel === r.l.id;
-                const dash = r.failed ? '7 5' : live ? '8 7' : undefined;
-                const flowSpeed = live ? 2 + Math.min(6, ((view.flows[(r.zone || 1) - 1] || 0) / 250)) : 0;
-                const dashOffset = live && active ? -((sim.time * flowSpeed) % 15) : undefined;
+                const tempVal = zone === 3 && r.k === 'supply' ? Math.min(sim.supply, app.cfg.model.floor)
+                  : r.k === 'supply' ? sim.supply : r.k === 'return' ? sim.ret : r.k === 'hot' ? sim.dhw : 10;
+                const color = r.failed ? '#f05959' : live && r.k === 'supply' ? tempColor(tempVal) : (mediaColor(r.k) || '#7d8fa0');
+                const streamColor = r.k === 'gas' ? '#fffce4' : tempColor(tempVal);
+                const X = zone && zone !== 4 ? Math.sqrt((view.flows[zi] || 0) / 260) : 1;
+                const flowSpeed = clamp(1.38 / (Math.max(0.1, X) * Math.sqrt(doc.settings.speed || 1)), 0.21, 12);
                 return (
-                  <path
-                    key={r.l.id}
-                    d={r.path}
-                    fill="none"
-                    stroke={routeColor(r)}
-                    strokeWidth={(selected ? 3.8 : 2.4) / Math.sqrt(zoom)}
-                    strokeDasharray={dash}
-                    strokeDashoffset={dashOffset}
-                    opacity={live && !active ? 0.25 : selected ? 1 : 0.92}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    onPointerDown={(e) => onLinkDown(e, r.l.id)}
-                    style={{ cursor: live ? 'default' : 'pointer' }}
-                  >
-                    <title>{`${r.l.material} · Ду ${r.l.dn} · ${fmt(r.length, 1)} м${r.failed ? ' · трасса не удалась' : ''}`}</title>
-                  </path>
+                  <g key={r.l.id} className="pipe" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={r.path} fill="none" stroke="transparent" strokeWidth={Math.max(12 / zoom, Z + 5)} pointerEvents="stroke" onPointerDown={(e) => onLinkDown(e, r.l.id)} style={{ cursor: live ? 'default' : 'pointer' }}>
+                      <title>{`${r.l.material} · Ду ${r.l.dn} · ${fmt(r.length, 1)} м · ${mediaName(r.k)}${r.failed ? ' · трасса не удалась' : ''}`}</title>
+                    </path>
+                    {selected && <path d={r.path} className="no-export" fill="none" stroke="var(--accent, #75d78c)" strokeWidth={Z + 6 / zoom} opacity={0.64} pointerEvents="none" />}
+                    <g opacity={live && !active ? 0.46 : 1} pointerEvents="none" strokeDasharray={r.failed ? '10 8' : undefined}>
+                      <path d={r.path} stroke="#101b27" strokeWidth={Z + 3} opacity={0.72} />
+                      <path d={r.path} stroke={color} strokeWidth={Z} />
+                      {!r.failed && <path d={r.path} stroke="#fff" strokeOpacity={0.22} strokeWidth={Z * 0.24} transform="translate(-0.6 -1)" />}
+                      {live && active && !r.failed && sim.pressure > 0 && (
+                        <path
+                          d={r.path}
+                          className="stream"
+                          stroke={`color-mix(in srgb, ${streamColor} 34%, white)`}
+                          strokeOpacity={0.94}
+                          strokeWidth={Z * 0.5}
+                          strokeDasharray="8 23"
+                          style={{
+                            animationPlayState: paused ? 'paused' : 'running',
+                            animationDirection: (r.l.dir ?? 1) < 0 ? 'reverse' : 'normal',
+                            animationDuration: `${flowSpeed}s`,
+                          }}
+                        />
+                      )}
+                    </g>
+                  </g>
                 );
               })}
             </g>
@@ -490,17 +544,32 @@ export function Board() {
             const worst = issues.some((i: any) => i.level === 'error') ? 'err' : issues.length ? 'warn' : null;
             const isBoiler = (def.roles || []).includes('boiler');
             const isValve = (def.roles || []).includes('valve');
-            const valveOpen = isValve ? (live ? isOn(sim, el) : !el.closed) : true;
             const isPump = (def.roles || []).includes('pump');
             const isRadiator = (def.roles || []).includes('radiator');
             const isLoop = (def.roles || []).includes('loop');
             const isTank = (def.roles || []).includes('tank');
-            const pumpIdx = isPump ? pl.pumps.findIndex((p: Part) => p.id === el.id) : -1;
-            const pumpActive = isPump && pumpIdx >= 0 ? (view.factors[pumpIdx] ?? 0) > 0 : false;
+            const zoneIdx = Math.max(0, ((pl.zones[el.id] || el.zone || 1) - 1));
+            const zoneFactor = live ? (view.factors[zoneIdx] ?? 1) : 1;
+            const burner = view.burners instanceof Map ? view.burners.get(el.id) : undefined;
+            const onState = !live ? !el.closed
+              : isBoiler ? !!burner?.rate
+              : isValve ? (isOn(sim, el) && !(pl.valve?.id === el.id && sim.events.valve != null))
+              : isPump || isLoop || isRadiator ? (isOn(sim, el) && pl.connected.has(el.id) && zoneFactor > 0)
+              : isOn(sim, el);
+            const valveOpen = isValve ? onState : true;
+            const alarmEl = live && !!view.alarm && (isBoiler || (isPump && !onState));
+            const fxState = {
+              live, on: onState, mod: burner?.rate,
+              spin: isPump ? Math.max(0.1, (zoneFactor || 1) * Math.sqrt(doc.settings.speed || 1)) : undefined,
+              paused,
+              temp: isBoiler ? (live ? sim.supply : app.cfg.model.target) : null,
+              handleColor: el.medium === 'return' || el.medium === 'cold' ? '#347cdf' : undefined,
+              level: isTank && live ? clamp((sim.dhw - 10) / ((app.cfg.model.dhw || 55) - 10), 0, 1) : undefined,
+            };
             return (
               <g key={el.id}>
                 <g
-                  className="part"
+                  className={'part' + (alarmEl ? ' alarm-unit' : '') + (isHov ? ' is-hover' : '') + (isRadiator && live && onState ? ' warming' : '')}
                   data-el={el.id}
                   transform={`translate(${el.x + off.x} ${el.y + off.y}) rotate(${el.rot}) translate(${-def.w / 2} ${-def.h / 2})`}
                   onPointerDown={(e) => onElDown(e, el)}
@@ -510,24 +579,7 @@ export function Board() {
                   onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setMenu({ x: e.clientX, y: e.clientY, elId: el.id }); }}
                   style={{ cursor: live ? 'pointer' : 'grab' }}
                 >
-                  <Artwork item={def} />
-                  {live && isBoiler && view.firing && (
-                    <circle cx={def.w / 2} cy={def.h / 2} r={Math.max(def.w, def.h) * 0.42} fill="#ff9a3c" opacity={0.12 + 0.22 * view.modulation} pointerEvents="none" />
-                  )}
-                  {live && isPump && (
-                    <g transform={`translate(${def.w / 2} ${def.h / 2}) rotate(${pumpActive ? sim.time * 220 : 0})`} pointerEvents="none">
-                      <circle r={19} fill="none" stroke={pumpActive ? 'var(--accent, #75d78c)' : '#7c8a94'} strokeWidth={2} strokeDasharray="8 6" opacity={0.85} />
-                    </g>
-                  )}
-                  {live && isRadiator && (
-                    <rect x={0} y={0} width={def.w} height={def.h} fill="#ff8a4c" opacity={0.06 + 0.16 * view.heat * (view.factors[(app.pl.zones[el.id] || 1) - 1] ?? 1)} pointerEvents="none" />
-                  )}
-                  {live && isLoop && (
-                    <rect x={0} y={0} width={def.w} height={def.h} fill="none" stroke={sim.temps[el.roomId] != null ? tempColor(sim.temps[el.roomId]) : '#66aaff'} strokeWidth={2} opacity={0.7} pointerEvents="none" />
-                  )}
-                  {live && isTank && (
-                    <rect x={4} y={def.h * 0.25} width={def.w - 8} height={def.h * 0.68 * clamp((sim.dhw - 20) / 40, 0, 1)} fill="#ff7a5c" opacity={0.14} pointerEvents="none" />
-                  )}
+                  <Artwork item={def} fx={fxState} />
                 </g>
 
                 {/* Рамка выделения */}
@@ -539,9 +591,6 @@ export function Board() {
                 )}
                 {flash && (
                   <rect className="pm-flash" x={movedRect.l - 8} y={movedRect.t - 8} width={movedRect.r - movedRect.l + 16} height={movedRect.b - movedRect.t + 16} rx={6} fill="var(--accent, #75d78c)" fillOpacity={0.22} stroke="var(--accent, #75d78c)" strokeWidth={2.5 / zoom} pointerEvents="none" />
-                )}
-                {live && view.alarm && isBoiler && (
-                  <rect x={movedRect.l - 8} y={movedRect.t - 8} width={movedRect.r - movedRect.l + 16} height={movedRect.b - movedRect.t + 16} rx={8} fill="none" stroke="var(--red, #ef6b5f)" strokeWidth={2.5 / zoom} opacity={0.85} pointerEvents="none" />
                 )}
                 {worst && (
                   <g pointerEvents="none">
@@ -668,6 +717,27 @@ export function Board() {
         ))}
       </div>
 
+      {/* Карточка выбранной связи в легенде (как в прототипе) */}
+      {linkSel && (() => {
+        const l = doc.links.find((x) => x.id === linkSel);
+        if (!l) return null;
+        const r = routes.find((x) => x.l.id === l.id);
+        const a = doc.elements.find((e) => e.id === l.a.el), b = doc.elements.find((e) => e.id === l.b.el);
+        const len = l.lengthM && l.lengthM > 0 ? l.lengthM : r?.length || 0;
+        return (
+          <div className="card" style={{ position: 'absolute', left: 16, bottom: 44, zIndex: 4, padding: '7px 9px', maxWidth: 320, fontSize: 11.5 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <i style={{ width: 8, height: 8, borderRadius: '50%', background: mediaColor(r?.k || l.k || 'any'), display: 'inline-block' }} />
+              <b>Труба:</b> {a?.label || l.a.el} → {b?.label || l.b.el}
+              <button className="icon-btn" style={{ marginLeft: 'auto', width: 20, height: 20 }} title="Снять выделение" onClick={() => setLinkSel(null)}>✕</button>
+            </div>
+            <div className="muted small" style={{ marginTop: 3 }}>
+              {l.a.port} → {l.b.port} · {mediaName(r?.k || l.k || 'any')} · Ду{l.dn} · {l.material} · {fmt(len, 2)} м{l.lengthM && l.lengthM > 0 ? ' (ручная длина)' : ''}{r?.failed ? ' · трасса не удалась' : ''}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Миникарта */}
       <div className="minimap" title="Миникарта — нажмите, чтобы вписать схему">
         <svg viewBox={`${bounds.x} ${bounds.y} ${bounds.w} ${bounds.h}`} width="100%" height="100%" preserveAspectRatio="xMidYMid meet" onClick={fitView} style={{ cursor: 'pointer' }}>
@@ -701,7 +771,8 @@ export function Board() {
               <button onClick={() => { pasteClipboard(); setMenu(null); }}>Вставить</button>
               <button onClick={() => { selectAll(); setMenu(null); }}>Выбрать всё</button>
               <button onClick={() => { copySelection(); setMenu(null); }}>Копировать</button>
-              <button onClick={() => { if (window.confirm('Очистить схему? Все элементы, трубы и стыки будут удалены.')) { commit((d) => ({ ...d, elements: [], links: [], joints: [] })); setSel([]); setLinkSel(null); } setMenu(null); }} style={{ color: 'var(--red, #ef6b5f)' }}>Очистить схему</button>
+              <button onClick={() => { setTool('note'); setMenu(null); }}>Добавить заметку</button>
+              <button onClick={() => { if (window.confirm('Очистить схему? Все элементы, трубы, стыки и заметки будут удалены.')) { commit((d) => ({ ...d, elements: [], links: [], joints: [], notes: [] })); setSel([]); setLinkSel(null); } setMenu(null); }} style={{ color: 'var(--red, #ef6b5f)' }}>Очистить схему</button>
               <button onClick={() => { app.setModal('check'); setMenu(null); }}>Проверка схемы</button>
             </>
           )}

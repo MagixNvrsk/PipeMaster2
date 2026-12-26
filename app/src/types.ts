@@ -91,6 +91,12 @@ export interface Joint {
   a: LinkEnd;
   b: LinkEnd;
 }
+export interface Note {
+  id: string;
+  x: number;
+  y: number;
+  text: string;
+}
 export interface Settings {
   grid: number;
   snap: boolean;
@@ -104,6 +110,7 @@ export interface Schema {
   elements: Part[];
   links: Link[];
   joints: Joint[];
+  notes?: Note[];
   settings: Settings;
 }
 export interface Project {

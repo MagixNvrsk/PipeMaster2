@@ -89,8 +89,8 @@ interface Ctx {
   setLinkSel: (id: string | null) => void;
   hoverEl: string | null;
   setHoverEl: (id: string | null) => void;
-  tool: 'select' | 'pan' | 'pipe';
-  setTool: (t: 'select' | 'pan' | 'pipe') => void;
+  tool: 'select' | 'pan' | 'pipe' | 'note';
+  setTool: (t: 'select' | 'pan' | 'pipe' | 'note') => void;
   portFrom: string | null;
   setPortFrom: (k: string | null) => void;
   cam: { tx: number; ty: number; zoom: number };
@@ -159,6 +159,7 @@ interface Ctx {
   detachElement: (elId: string) => void;
   rotateSelection: (deg: number) => void;
   toggleLayer: (layer: string) => void;
+  toggleLock: (layer: string) => void;
   setSetting: <K extends keyof Schema['settings']>(key: K, value: Schema['settings'][K]) => void;
   /** ED-04: перепривязка после сохранения позиции каталога */
   remapResult: { affected: number; broken: number } | null;
@@ -181,7 +182,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [sel, setSelState] = useState<string[]>([]);
   const [linkSel, setLinkSelState] = useState<string | null>(null);
   const [hoverEl, setHoverEl] = useState<string | null>(null);
-  const [tool, setTool] = useState<'select' | 'pan' | 'pipe'>('select');
+  const [tool, setTool] = useState<'select' | 'pan' | 'pipe' | 'note'>('select');
   const [portFrom, setPortFrom] = useState<string | null>(null);
   const [cam, setCam] = useState({ tx: 40, ty: 40, zoom: 0.8 });
   const [modal, setModalState] = useState<string | null>(() => (loadJSON<any>('pm2_workspace', null) ? null : 'start'));
@@ -396,15 +397,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   // ---------- действия с выделением ----------
+  const lockCheck = (layer: string, label: string): boolean => {
+    const w = workRef.current;
+    const d = (w.projects.find((p) => p.id === w.active) || w.projects[0]).doc;
+    if ((d.settings.locked || []).includes(layer)) {
+      toast(`Слой «${label}» заблокирован — снимите замок в статус-баре`, 'warn');
+      return true;
+    }
+    return false;
+  };
   const deleteSelection = () => {
     if (liveRef.current) { toast('В живом режиме топология заблокирована', 'warn'); return; }
     if (linkSel) {
+      if (lockCheck('pipes', 'Трубы')) return;
       commit((d) => ({ ...d, links: d.links.filter((l) => l.id !== linkSel) }));
       setLinkSelState(null);
       toast('Труба удалена');
       return;
     }
     if (!sel.length) return;
+    if (lockCheck('parts', 'Оборудование')) return;
     const ids = new Set(sel);
     commit((d) => ({
       ...d,
@@ -429,6 +441,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const pasteClipboard = () => {
     if (liveRef.current) { toast('В живом режиме топология заблокирована', 'warn'); return; }
+    if (lockCheck('parts', 'Оборудование')) return;
     const clip = clipboardRef.current;
     if (!clip?.elements.length) return;
     const map = new Map<string, string>();
@@ -456,6 +469,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const addElement = (itemId: string, x?: number, y?: number) => {
     if (liveRef.current) { toast('В живом режиме топология заблокирована — выключите живой режим', 'warn'); return null; }
+    if (lockCheck('parts', 'Оборудование')) return null;
     const item = dict[itemId];
     if (!item) { toast('Позиция не найдена: ' + itemId, 'error'); return null; }
     const bx = x ?? Math.round(((window.innerWidth / 2 - cam.tx) / cam.zoom) / 10) * 10;
@@ -475,6 +489,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const connectPorts = (fromKey: string, toKey: string) => {
     if (fromKey === toKey) return false;
+    if (lockCheck('parts', 'Оборудование') || lockCheck('ports', 'Порты')) return false;
     const a = ports.get(fromKey), b = ports.get(toKey);
     if (!a || !b) return false;
     if (occupied.has(fromKey) || occupied.has(toKey)) { toast('Порт уже занят', 'warn'); return false; }
@@ -496,12 +511,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const detachElement = (elId: string) => {
+    if (lockCheck('parts', 'Оборудование') || lockCheck('ports', 'Порты')) return;
     commit((d) => ({ ...d, joints: d.joints.filter((j) => j.a.el !== elId && j.b.el !== elId) }));
     toast('Стыки элемента отвязаны — группа распалась');
   };
 
   const rotateSelection = (deg: number) => {
     if (!sel.length) return;
+    if (lockCheck('parts', 'Оборудование')) return;
     const ids = new Set(sel);
     commit((d) => ({ ...d, elements: d.elements.map((e) => (ids.has(e.id) ? { ...e, rot: ((e.rot + deg) % 360 + 360) % 360 } : e)) }));
   };
@@ -511,6 +528,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const hidden = d.settings.hidden.includes(layer) ? d.settings.hidden.filter((h) => h !== layer) : [...d.settings.hidden, layer];
       return { ...d, settings: { ...d.settings, hidden } };
     });
+  };
+  const toggleLock = (layer: string) => {
+    const w = workRef.current;
+    const d0 = (w.projects.find((p) => p.id === w.active) || w.projects[0]).doc;
+    const locked = (d0.settings.locked || []).includes(layer);
+    commit((d) => {
+      const cur = d.settings.locked || [];
+      return { ...d, settings: { ...d.settings, locked: cur.includes(layer) ? cur.filter((x) => x !== layer) : [...cur, layer] } };
+    }, { noHistory: true });
+    toast(locked ? 'Слой разблокирован' : 'Слой заблокирован', locked ? 'ok' : 'warn');
   };
   const setSetting = <K extends keyof Schema['settings']>(key: K, value: Schema['settings'][K]) => {
     commit((d) => ({ ...d, settings: { ...d.settings, [key]: value } }), { noHistory: true });
@@ -672,7 +699,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     saveItem, importCatalog, resetCatalog, favorites, toggleFavorite, templates, customTemplates, newProject, createFromTemplate, activateProject,
     renameProject, duplicateProject, deleteProject, saveAsTemplate, removeTemplate, importTemplate, exportProject, importProject,
     copySelection, pasteClipboard, duplicateSelection, deleteSelection, selectAll, addElement, connectPorts, detachElement,
-    rotateSelection, toggleLayer, setSetting, remapResult,
+    rotateSelection, toggleLayer, toggleLock, setSetting, remapResult,
   };
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

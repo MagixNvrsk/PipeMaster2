@@ -39,15 +39,59 @@ export function Defs() {
   );
 }
 
-export function ShapeView({ s }: { s: Shape }) {
-  const rot = s.rot ? `rotate(${s.rot} ${s.x + s.w / 2} ${s.y + s.h / 2})` : undefined;
-  const fill = s.fill ?? 'none';
+export interface FxState {
+  live?: boolean;
+  on?: boolean;
+  mod?: number;
+  spin?: number;
+  paused?: boolean;
+  temp?: number | null;
+  handleColor?: string;
+  level?: number;
+}
+
+export function ShapeView({ s, fx }: { s: Shape; fx?: FxState }) {
+  let fill = s.fill ?? 'none';
   const stroke = s.stroke ?? 'none';
   const sw = s.sw ?? 0;
-  const common = { fill, stroke, strokeWidth: sw, opacity: s.opacity, transform: rot };
+  let opacity = s.opacity ?? 1;
+  let rotDeg = s.rot || 0;
+  let sx = s.x, sy = s.y, swid = s.w, shei = s.h;
+  let className: string | undefined;
+  let style: React.CSSProperties | undefined;
+  let label = s.text ?? s.label ?? '';
+  const isLive = !!fx?.live;
+  const isOnState = fx?.on !== false;
+  if (s.fx === 'handle') {
+    if (fx?.handleColor) fill = fx.handleColor;
+    if (fx?.on === false) rotDeg += 90;
+  } else if (s.fx === 'temp') {
+    if (fx?.temp != null) label = `${Math.round(fx.temp)}°`;
+  } else if (s.fx === 'fire') {
+    opacity *= isLive && isOnState ? 0.4 + 0.6 * (fx?.mod || 0) : 0;
+    if (isLive) className = 'fire';
+  } else if (s.fx === 'lit') {
+    opacity *= isLive && isOnState ? 1 : 0;
+  } else if (s.fx === 'spin') {
+    if (isLive && isOnState) { className = 'rotor'; style = { animationDuration: `${1.25 / (fx?.spin || 1)}s` }; }
+  } else if (s.fx === 'coil') {
+    if (isLive && !isOnState) opacity *= 0.47;
+  } else if (s.fx === 'fill') {
+    if (isLive) opacity *= 0.85;
+  } else if (s.fx === 'level') {
+    if (isLive && fx?.level != null) {
+      const lv = Math.max(0.02, Math.min(1, fx.level));
+      const nh = shei * lv;
+      sy = s.y + (s.h - nh);
+      shei = nh;
+    }
+  }
+  if (className && fx?.paused) style = { ...style, animationPlayState: 'paused' };
+  const rot = rotDeg ? `rotate(${rotDeg} ${s.x + s.w / 2} ${s.y + s.h / 2})` : undefined;
+  const common = { fill, stroke, strokeWidth: sw, opacity, transform: rot, className, style };
   switch (s.type) {
     case 'rect':
-      return <rect x={s.x} y={s.y} width={Math.max(0, s.w)} height={Math.max(0, s.h)} rx={s.rx ?? 0} {...common} />;
+      return <rect x={sx} y={sy} width={Math.max(0, swid)} height={Math.max(0, shei)} rx={s.rx ?? 0} {...common} />;
     case 'circle':
       return <circle cx={s.x + s.w / 2} cy={s.y + s.h / 2} r={Math.min(s.w, s.h) / 2} {...common} />;
     case 'ellipse':
@@ -56,15 +100,18 @@ export function ShapeView({ s }: { s: Shape }) {
       return (
         <line x1={s.x} y1={s.y} x2={s.x + s.w} y2={s.y + s.h} stroke={stroke === 'none' ? 'currentColor' : stroke} strokeWidth={sw || 1} opacity={s.opacity} transform={rot} strokeLinecap="round" />
       );
-    case 'path':
-      return <path d={s.d || ''} {...common} strokeLinecap="round" strokeLinejoin="round" />;
+    case 'path': {
+      // Для path координаты d — в собственных единицах; смещение от перемещения задаётся translate (после rotate).
+      const pathTf = [(s.x || s.y) ? `translate(${s.x} ${s.y})` : '', rot || ''].filter(Boolean).join(' ') || undefined;
+      return <path d={s.d || ''} {...common} transform={pathTf} strokeLinecap="round" strokeLinejoin="round" />;
+    }
     case 'text': {
       const anchor: 'start' | 'middle' | 'end' = s.anchor === 'end' ? 'end' : s.anchor === 'start' ? 'start' : 'middle';
       const tx = anchor === 'middle' ? s.x + s.w / 2 : anchor === 'end' ? s.x + s.w : s.x;
       const size = s.size ?? 11;
       return (
-        <text x={tx} y={s.y + size} fontSize={size} fill={fill === 'none' ? 'currentColor' : fill} stroke={stroke === 'none' ? 'none' : stroke} strokeWidth={stroke === 'none' ? 0 : sw || 0.4} textAnchor={anchor} fontFamily="Inter, system-ui, sans-serif" fontWeight={s.bold ? 700 : 500} opacity={s.opacity}>
-          {s.text ?? s.label ?? ''}
+        <text x={tx} y={s.y + size} fontSize={size} fill={fill === 'none' ? 'currentColor' : fill} stroke={stroke === 'none' ? 'none' : stroke} strokeWidth={stroke === 'none' ? 0 : sw || 0.4} textAnchor={anchor} fontFamily="Inter, system-ui, sans-serif" fontWeight={s.bold ? 700 : 500} opacity={opacity} className={className} style={style}>
+          {label}
         </text>
       );
     }
@@ -73,8 +120,8 @@ export function ShapeView({ s }: { s: Shape }) {
   }
 }
 
-export function Artwork({ item }: { item: Pick<Item, 'shapes'> }) {
-  return <g>{item.shapes.map((s, i) => <ShapeView key={i} s={s} />)}</g>;
+export function Artwork({ item, fx }: { item: Pick<Item, 'shapes'>; fx?: FxState }) {
+  return <g>{item.shapes.map((s, i) => <ShapeView key={i} s={s} fx={fx} />)}</g>;
 }
 
 export function Preview({ item, width = 46, height = 46, ports = false, mediaColor }: { item: Pick<Item, 'w' | 'h' | 'shapes' | 'ports'>; width?: number; height?: number; ports?: boolean; mediaColor?: (k: string) => string }) {
