@@ -65,7 +65,6 @@ export function Board() {
   const setDragBoth = (d: DragState | null) => { dragRef.current = d; setDrag(d); };
 
   const zoom = cam.zoom;
-  const grid = doc.settings.grid || 10;
   const mediaColor = app.mediaColor;
   const mediaName = app.mediaName;
 
@@ -410,13 +409,7 @@ export function Board() {
         }}
         onContextMenu={(e) => { e.preventDefault(); if (dragRef.current) return; setMenu({ x: e.clientX, y: e.clientY }); }}
       >
-        <defs>
-          <pattern id="pm-grid" width={grid} height={grid} patternUnits="userSpaceOnUse">
-            <path d={`M ${grid} 0 L 0 0 0 ${grid}`} fill="none" stroke="var(--line, #35414e)" strokeOpacity="0.4" strokeWidth={0.7} />
-          </pattern>
-        </defs>
         <g transform={`translate(${cam.tx} ${cam.ty}) scale(${zoom})`}>
-          {!doc.settings.hidden.includes('grid') && <rect x={-4000} y={-4000} width={12000} height={9000} fill="url(#pm-grid)" pointerEvents="none" />}
 
           {/* Заметки (слой notes): двойной клик — редактировать, правый клик — удалить */}
           {!doc.settings.hidden.includes('notes') && (doc.notes || []).map((n) => (

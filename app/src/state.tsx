@@ -29,6 +29,16 @@ function loadJSON<T>(key: string, fallback: T): T {
   }
 }
 
+/** Актуальный каталог = эталон library.json + сохранённые правки/пользовательские позиции из localStorage. */
+function mergeCatalog(base: Item[], saved: Item[] | null | undefined): Item[] {
+  if (!Array.isArray(saved) || !saved.length) return base;
+  const byId = new Map(saved.map((i) => [i.id, i]));
+  const baseIds = new Set(base.map((i) => i.id));
+  const merged = base.map((i) => byId.get(i.id) || i);
+  for (const it of saved) if (!baseIds.has(it.id)) merged.push(it);
+  return merged;
+}
+
 function initialWorkspace(): Workspace {
   let w: Workspace | null = null;
   const raw = loadJSON<any>('pm2_workspace', null);
@@ -203,8 +213,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const liveRef = useRef(live);
   liveRef.current = live;
 
-  const catalog = work.catalog || cfg.catalog;
-  const dict = useMemo(() => Object.fromEntries([...cfg.catalog, ...catalog].map((i) => [i.id, i])) as Record<string, Item>, [catalog]);
+  const catalog = useMemo(() => mergeCatalog(cfg.catalog, work.catalog), [work.catalog]);
+  const dict = useMemo(() => Object.fromEntries(catalog.map((i) => [i.id, i])) as Record<string, Item>, [catalog]);
   const mediaMap = useMemo(() => Object.fromEntries(cfg.media.map((m) => [m.id, m])), []);
   const mediaColor = (k: string) => mediaMap[k]?.color || '#8a99aa';
   const mediaName = (k: string) => mediaMap[k]?.name || k;

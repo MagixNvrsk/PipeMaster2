@@ -180,26 +180,29 @@ export function read(sim: SimState, pl: Plant): SimView {
 
   const airOn = hasEvent(sim, 'air');
   const pumpEvent = hasEvent(sim, 'pump');
-  const factors = pl.pumps.map((pump, i) => {
-    const z = pl.zones[pump.id] || i + 1;
-    const pumpOk = isOn(sim, pump) && !(pumpEvent && i === 0) && pl.connected.has(pump.id);
+  // Все массивы — по номерам зон (индекс = зона − 1), иначе при числе насосов меньше числа зон получался NaN.
+  const maxZones = Math.max(
+    1,
+    pl.flows.length,
+    pl.pumps.length,
+    ...pl.pumps.map((p, i) => pl.zones[p.id] || i + 1),
+  );
+  const factors = Array.from({ length: maxZones }, (_, zi) => {
+    const z = zi + 1;
+    const pumpsZ = pl.pumps.filter((p, i) => (pl.zones[p.id] || i + 1) === z);
+    const pumpOk = pumpsZ.some((p) => isOn(sim, p) && !(pumpEvent && pl.pumps.indexOf(p) === 0) && pl.connected.has(p.id));
     const open = zoneOpen(z);
     if (!pumpOk || !open || blackout) return 0;
     if (airOn && z === 1) return m.airFlow;
     return 1;
   });
-  const flows = pl.flows.map((_, z) =>
-    pl.pumps
-      .filter((p, i) => (pl.zones[p.id] || i + 1) === z + 1 && isOn(sim, p) && !(pumpEvent && i === 0))
-      .reduce((s, p) => s + (p.flux || 0), 0) * factors[z],
-  );
-  // если зоны пронумерованы не подряд — расход по факторам насосов
-  const flowByPumps = pl.pumps.reduce((s, p, i) => {
-    const inZone = flows[(pl.zones[p.id] || i + 1) - 1];
-    if (inZone === 0) return s;
-    return s;
-  }, 0);
-  const flow = factors.some((f) => f > 0) ? flows.reduce((a, b) => a + b, 0) : flowByPumps;
+  const flows = factors.map((f, zi) => {
+    const z = zi + 1;
+    return pl.pumps
+      .filter((p, i) => (pl.zones[p.id] || i + 1) === z && isOn(sim, p) && !(pumpEvent && i === 0))
+      .reduce((s, p) => s + (p.flux || 0), 0) * f;
+  });
+  const flow = flows.reduce((a, b) => a + b, 0);
   const tankOpen = !!pl.tank && !pl.valves.some((v) => (pl.zones[v.id] === 4 || v.medium === 'return' && v.zone === 4) && false ? false : v.zone === 4 && !isOn(sim, v));
   const inletOpen = !pl.valves.some((v) => v.medium === 'cold' && !isOn(sim, v)) && !(pl.valves.some((v) => v.zone === 0 && v.medium === 'return' && !isOn(sim, v)));
   const frost = hasEvent(sim, 'cold') ? m.frostFactor : 1;
